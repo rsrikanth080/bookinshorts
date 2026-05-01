@@ -157,8 +157,8 @@ export function SummaryCard({
         {/* ── SPACER ── */}
         <View style={{ flex: 1 }} />
 
-        {/* ── SPEED PICKER POPOVER (shown above player bar) ── */}
-        {showSpeedPicker && (
+        {/* ── SPEED PICKER POPOVER (shown above player bar, not on first card) ── */}
+        {chunk.chunk_index > 0 && showSpeedPicker && (
           <View style={[styles.speedPickerRow, { backgroundColor: colors.surfaceContainerLowest, borderRadius: Radius.xl }]}>
             <MaterialIcons name="speed" size={14} color={colors.onSurfaceVariant} />
             {SPEECH_RATES.map((r) => (
@@ -178,8 +178,8 @@ export function SummaryCard({
           </View>
         )}
 
-        {/* ── PLAYER BAR (always visible) ── */}
-        <View style={[styles.playerBar, { backgroundColor: colors.surfaceContainerLowest, borderRadius: Radius.xl }]}>
+        {/* ── PLAYER BAR (hidden on first card) ── */}
+        {chunk.chunk_index > 0 && <View style={[styles.playerBar, { backgroundColor: colors.surfaceContainerLowest, borderRadius: Radius.xl }]}>
           {/* Left cluster: restart + play/pause + skip */}
           <View style={styles.playbackCluster}>
             {/* Restart from beginning */}
@@ -243,7 +243,7 @@ export function SummaryCard({
               <Text style={[styles.readFullText, { color: colors.primary }]}>Full text</Text>
             </TouchableOpacity>
           </View>
-        </View>
+        </View>}
 
       </View>
     </View>
