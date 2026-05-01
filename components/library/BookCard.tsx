@@ -64,7 +64,6 @@ export function BookCard({ book, onPress, colors = Colors }: BookCardProps) {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    maxWidth: '50%',
     gap: Spacing.sm,
   },
   coverWrapper: {

@@ -28,7 +28,10 @@ export function BottomNav({ colors = Colors }: BottomNavProps) {
       style={[styles.container, { paddingBottom: insets.bottom + 8 }]}
     >
       {TABS.map((tab) => {
-        const isActive = pathname === tab.route || (tab.route.includes('/(tabs)/') && pathname === '/');
+        // Expo Router collapses (tabs) group — library root can appear as '/' or '/(tabs)/'
+        const isActive =
+          pathname === tab.route ||
+          (tab.route === '/(tabs)/' && (pathname === '/' || pathname === '/(tabs)' || pathname === '/(tabs)/'));
         return (
           <TouchableOpacity
             key={tab.label}

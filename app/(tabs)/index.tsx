@@ -25,9 +25,13 @@ export default function LibraryScreen() {
   // Check LLM config on focus and show a banner if it looks unconfigured
   useFocusEffect(useCallback(() => {
     getLLMConfig().then((config) => {
-      const isLocalhost = /localhost|127\.0\.0\.1/.test(config.ollamaBaseUrl ?? '');
+      const url = config.ollamaBaseUrl ?? '';
+      const isLocalhost = /localhost|127\.0\.0\.1/.test(url);
+      const needsApiKey = config.provider === 'ollama' && /ollama\.com/i.test(url) && !config.apiKey?.trim();
       if (config.provider === 'ollama' && isLocalhost) {
-        setLlmWarning('Ollama is set to localhost — this won\'t work on a physical device. Go to Settings to configure your AI provider.');
+        setLlmWarning('Ollama is set to localhost — this won\'t work on a physical device. Go to Settings to update the URL.');
+      } else if (needsApiKey) {
+        setLlmWarning('Ollama cloud requires an API key. Go to Settings to add your key.');
       } else if (config.provider !== 'ollama' && !config.apiKey?.trim()) {
         setLlmWarning(`No API key set for ${config.provider}. Go to Settings to add your key.`);
       } else {
@@ -159,7 +163,7 @@ export default function LibraryScreen() {
           </>
         }
         renderItem={({ item, index }) => (
-          <View style={[styles.gridItem, index % 2 === 0 && { paddingRight: 8 }, index % 2 !== 0 && { paddingLeft: 8 }]}>
+          <View style={[styles.gridItem, index % 2 === 0 ? { paddingRight: 6 } : { paddingLeft: 6 }]}>
             <BookCard book={item} onPress={() => openBook(item)} colors={Colors} />
           </View>
         )}

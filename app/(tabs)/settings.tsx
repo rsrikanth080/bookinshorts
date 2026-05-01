@@ -113,7 +113,7 @@ export default function SettingsScreen() {
           <View style={[styles.avatar, { backgroundColor: Colors.secondaryContainer }]}>
             <MaterialIcons name="person" size={36} color={Colors.primary} />
           </View>
-          <View>
+          <View style={styles.profileText}>
             <Text style={[styles.profileTitle, { color: Colors.onSurface }]}>Editorial Account</Text>
             <Text style={[styles.profileSubtitle, { color: Colors.onSurfaceVariant }]}>
               Personalize your reading experience and AI synthesis engine.
@@ -360,6 +360,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
+  profileText: { flex: 1, flexShrink: 1 },
   profileTitle: { fontFamily: 'Manrope_700Bold', fontSize: 17 },
   profileSubtitle: { fontFamily: 'Inter_400Regular', fontSize: 13, lineHeight: 18 },
   sectionLabel: {

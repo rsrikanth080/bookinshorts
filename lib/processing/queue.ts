@@ -23,17 +23,24 @@ async function checkLLMConfig(): Promise<string | null> {
   try {
     const config = await getLLMConfig();
 
-    const isLocalhost = /localhost|127\.0\.0\.1/.test(config.ollamaBaseUrl ?? '');
+    const url = config.ollamaBaseUrl ?? '';
+    const isLocalhost = /localhost|127\.0\.0\.1/.test(url);
     if (config.provider === 'ollama' && isLocalhost) {
       const ok = await testLLMConnection(config);
       if (!ok) {
         return (
-          'Cannot reach Ollama at ' + (config.ollamaBaseUrl || 'localhost:11434') + '. ' +
+          'Cannot reach Ollama at ' + url + '. ' +
           'On an Android device, "localhost" refers to the phone itself, not your computer. ' +
           'Go to Settings → enter your computer\'s LAN IP (e.g. http://192.168.x.x:11434) ' +
-          'or switch to OpenAI, Anthropic, or Gemini.'
+          'or switch to Gemini, Anthropic, or OpenAI.'
         );
       }
+    }
+
+    // Cloud Ollama requires an API key
+    const isOllamaCloud = config.provider === 'ollama' && /ollama\.com/i.test(url);
+    if (isOllamaCloud && !config.apiKey?.trim()) {
+      return 'Ollama cloud requires an API key. Go to Settings → add your Ollama cloud API key.';
     }
 
     if (config.provider !== 'ollama' && !config.apiKey?.trim()) {

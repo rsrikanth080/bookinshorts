@@ -10,19 +10,17 @@ export const PROCESSING_DELAY_MS = 1500;
 export const CHUNK_MIN_WORDS = 400;
 export const CHUNK_MAX_WORDS = 800;
 
-export const LLM_PROVIDERS = ['openai', 'anthropic', 'gemini', 'ollama'] as const;
+export const LLM_PROVIDERS = ['ollama', 'gemini', 'anthropic', 'openai'] as const;
 export type LLMProvider = typeof LLM_PROVIDERS[number];
 
 export const PROVIDER_LABELS: Record<LLMProvider, string> = {
-  openai: 'OpenAI',
-  anthropic: 'Anthropic',
-  gemini: 'Google Gemini',
   ollama: 'Ollama',
+  gemini: 'Google Gemini',
+  anthropic: 'Anthropic',
+  openai: 'OpenAI',
 };
 
-export const PROVIDER_BADGE: Partial<Record<LLMProvider, string>> = {
-  gemini: 'FREE',
-};
+export const PROVIDER_BADGE: Partial<Record<LLMProvider, string>> = {};
 
 export const PROVIDER_HINT: Record<LLMProvider, string> = {
   gemini: 'Free tier: 15 req/min · 1M tokens/day — get a key at aistudio.google.com',
@@ -39,7 +37,7 @@ export const PROVIDER_MODELS: Record<LLMProvider, string[]> = {
   ollama: ['gpt-oss:20b', 'qwen3.5:cloud', 'qwen3:14b', 'llama3.2', 'llama3.1:8b', 'gemma3:12b', 'phi4', 'mistral', 'qwen2.5:14b', 'deepseek-r1:14b'],
 };
 
-export const DEFAULT_OLLAMA_URL = 'http://localhost:11434';
+export const DEFAULT_OLLAMA_URL = 'https://ollama.com';
 export const OLLAMA_CLOUD_URL = 'https://ollama.com';
 export const DEFAULT_OLLAMA_MODEL = 'gpt-oss:20b'; // cloud-compatible ≤20B default
 export const FREE_CLOUD_PROVIDER = 'gemini';
