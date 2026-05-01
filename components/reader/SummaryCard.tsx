@@ -3,7 +3,7 @@ import {
   View, Text, Image, TouchableOpacity, StyleSheet, Dimensions, ActivityIndicator,
 } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
-import { Colors, Typography, Radius, Spacing } from '../../constants/theme';
+import { Colors, Radius, Spacing } from '../../constants/theme';
 import { ReadingProgress } from './ReadingProgress';
 import type { Chunk } from '../../lib/db/chunks';
 import type { Book } from '../../lib/db/books';
@@ -59,74 +59,91 @@ export function SummaryCard({
     <View
       style={[
         styles.card,
-        { height: SCREEN_HEIGHT, paddingTop: headerHeight + Spacing.lg, paddingBottom: navHeight + Spacing.lg },
+        {
+          height: SCREEN_HEIGHT,
+          paddingTop: headerHeight + Spacing.lg,
+          paddingBottom: navHeight + Spacing.lg,
+        },
         { backgroundColor: chunk.chunk_index % 2 === 0 ? colors.surface : colors.surfaceContainerLow },
       ]}
     >
       <View style={styles.inner}>
-        {/* Book cover on first card */}
-        {showCover && (
-          <View style={[styles.coverWrapper, { backgroundColor: colors.surfaceContainerLow }]}>
-            <Image
-              source={{ uri: `file://${book.cover_image_path}` }}
-              style={styles.cover}
-              resizeMode="cover"
-            />
-          </View>
-        )}
 
-        {/* Progress segments */}
-        <ReadingProgress
-          total={totalChunks}
-          current={chunk.chunk_index + 1}
-          colors={colors}
-        />
+        {/* ── TOP: scrollable content area ── */}
+        <View style={styles.topContent}>
 
-        {/* Chapter label */}
-        {chunk.chapter_label && (
-          <Text style={[styles.chapterLabel, { color: colors.primary }]}>
-            {chunk.chapter_label.toUpperCase()}
+          {/* Book cover on first card */}
+          {showCover && (
+            <View style={[styles.coverWrapper, { backgroundColor: colors.surfaceContainerLow }]}>
+              <Image
+                source={{ uri: `file://${book.cover_image_path}` }}
+                style={styles.cover}
+                resizeMode="cover"
+              />
+            </View>
+          )}
+
+          {/* Progress segments */}
+          <ReadingProgress
+            total={totalChunks}
+            current={chunk.chunk_index + 1}
+            colors={colors}
+          />
+
+          {/* Page number indicator */}
+          <Text style={[styles.pageNumber, { color: colors.onSurfaceVariant }]}>
+            Page {chunk.chunk_index + 1} of {totalChunks}
           </Text>
-        )}
 
-        {/* Title */}
-        <Text style={[styles.title, { color: colors.onSurface }]}>
-          {chunk.summary_title || 'Key Insight'}
-        </Text>
-
-        {/* Summary text OR empty-state with retry */}
-        {isMissingContent ? (
-          <View style={[styles.emptyState, { backgroundColor: colors.surfaceContainerLowest, borderRadius: Radius.lg }]}>
-            <MaterialIcons name="auto-fix-high" size={28} color={colors.onSurfaceVariant} style={{ marginBottom: Spacing.sm }} />
-            <Text style={[styles.emptyStateText, { color: colors.onSurfaceVariant }]}>
-              Summary not generated yet.{'\n'}Tap Retry to generate it now.
+          {/* Chapter label */}
+          {chunk.chapter_label && (
+            <Text style={[styles.chapterLabel, { color: colors.primary }]}>
+              {chunk.chapter_label.toUpperCase()}
             </Text>
-          </View>
-        ) : (
-          <Text style={[styles.body, { color: colors.onSurfaceVariant }]}>
-            {bodyText}
+          )}
+
+          {/* Title */}
+          <Text style={[styles.title, { color: colors.onSurface }]}>
+            {chunk.summary_title || 'Key Insight'}
           </Text>
-        )}
 
-        {/* Quote card block */}
-        {isQuoteCard && !isMissingContent && (
-          <View style={[styles.quoteBlock, { borderLeftColor: colors.primary, backgroundColor: colors.surfaceContainerLowest }]}>
-            <Text style={[styles.quoteText, { color: colors.onSurfaceVariant }]}>
-              "{chunk.key_quote}"
+          {/* Summary text OR empty-state */}
+          {isMissingContent ? (
+            <View style={[styles.emptyState, { backgroundColor: colors.surfaceContainerLowest, borderRadius: Radius.lg }]}>
+              <MaterialIcons name="auto-fix-high" size={28} color={colors.onSurfaceVariant} style={{ marginBottom: Spacing.sm }} />
+              <Text style={[styles.emptyStateText, { color: colors.onSurfaceVariant }]}>
+                Summary not generated yet.{'\n'}Tap the retry icon to generate it now.
+              </Text>
+            </View>
+          ) : (
+            <Text style={[styles.body, { color: colors.onSurfaceVariant }]}>
+              {bodyText}
             </Text>
-          </View>
-        )}
+          )}
 
-        {/* Retry error */}
-        {retryError && (
-          <View style={[styles.errorBubble, { backgroundColor: (colors as any).errorContainer ?? '#ffdad6', borderRadius: Radius.md }]}>
-            <Text style={[styles.errorText, { color: (colors as any).onErrorContainer ?? '#410002' }]} numberOfLines={3}>
-              {retryError}
-            </Text>
-          </View>
-        )}
+          {/* Quote block */}
+          {isQuoteCard && !isMissingContent && (
+            <View style={[styles.quoteBlock, { borderLeftColor: colors.primary, backgroundColor: colors.surfaceContainerLowest }]}>
+              <Text style={[styles.quoteText, { color: colors.onSurfaceVariant }]}>
+                "{chunk.key_quote}"
+              </Text>
+            </View>
+          )}
 
-        {/* Bottom row: author + actions */}
+          {/* Retry error bubble */}
+          {retryError && (
+            <View style={[styles.errorBubble, { backgroundColor: (colors as any).errorContainer ?? '#ffdad6', borderRadius: Radius.md }]}>
+              <Text style={[styles.errorText, { color: (colors as any).onErrorContainer ?? '#410002' }]} numberOfLines={3}>
+                {retryError}
+              </Text>
+            </View>
+          )}
+        </View>
+
+        {/* ── SPACER — pushes bottom row to the bottom ── */}
+        <View style={{ flex: 1 }} />
+
+        {/* ── BOTTOM ROW: author + actions ── */}
         <View style={styles.bottomRow}>
           <View style={styles.authorBlock}>
             <View style={[styles.avatar, { backgroundColor: colors.secondaryContainer }]}>
@@ -143,50 +160,42 @@ export function SummaryCard({
           </View>
 
           <View style={styles.actions}>
-            {/* Retry button — always visible */}
+            {/* Retry — icon only, highlighted if content is missing */}
             <TouchableOpacity
               onPress={handleRetry}
               disabled={retrying}
               style={[
-                styles.retryBtn,
-                {
-                  backgroundColor: isMissingContent ? colors.primary : colors.secondaryContainer,
-                  opacity: retrying ? 0.6 : 1,
-                },
+                styles.iconBtn,
+                isMissingContent && { backgroundColor: colors.primary, borderRadius: 20 },
+                { opacity: retrying ? 0.5 : 1 },
               ]}
               hitSlop={8}
             >
               {retrying ? (
                 <ActivityIndicator size="small" color={isMissingContent ? colors.onPrimary : colors.primary} />
               ) : (
-                <>
-                  <MaterialIcons
-                    name="refresh"
-                    size={15}
-                    color={isMissingContent ? colors.onPrimary : colors.primary}
-                  />
-                  <Text style={[
-                    styles.retryLabel,
-                    { color: isMissingContent ? colors.onPrimary : colors.primary },
-                  ]}>
-                    Retry
-                  </Text>
-                </>
+                <MaterialIcons
+                  name="refresh"
+                  size={22}
+                  color={isMissingContent ? colors.onPrimary : colors.onSurfaceVariant}
+                />
               )}
             </TouchableOpacity>
 
-            <TouchableOpacity onPress={onShowFull} style={styles.actionBtn} hitSlop={8}>
-              <MaterialIcons name="open-in-new" size={20} color={colors.onSurfaceVariant} />
+            <TouchableOpacity onPress={onShowFull} style={styles.iconBtn} hitSlop={8}>
+              <MaterialIcons name="open-in-new" size={22} color={colors.onSurfaceVariant} />
             </TouchableOpacity>
-            <TouchableOpacity onPress={onBookmark} style={styles.actionBtn} hitSlop={8}>
+
+            <TouchableOpacity onPress={onBookmark} style={styles.iconBtn} hitSlop={8}>
               <MaterialIcons
                 name={isBookmarked ? 'bookmark' : 'bookmark-border'}
-                size={22}
+                size={24}
                 color={isBookmarked ? colors.primary : colors.onSurfaceVariant}
               />
             </TouchableOpacity>
           </View>
         </View>
+
       </View>
     </View>
   );
@@ -199,7 +208,10 @@ const styles = StyleSheet.create({
   inner: {
     flex: 1,
     paddingHorizontal: Spacing.xl,
-    justifyContent: 'center',
+    flexDirection: 'column',
+  },
+  topContent: {
+    // content stacks naturally from the top
   },
   coverWrapper: {
     width: '100%',
@@ -211,6 +223,12 @@ const styles = StyleSheet.create({
   cover: {
     width: '100%',
     height: '100%',
+  },
+  pageNumber: {
+    fontFamily: 'Inter_400Regular',
+    fontSize: 12,
+    marginTop: 6,
+    marginBottom: Spacing.lg,
   },
   chapterLabel: {
     fontFamily: 'Manrope_700Bold',
@@ -272,7 +290,8 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    marginTop: Spacing.xl,
+    paddingTop: Spacing.lg,
+    paddingBottom: Spacing.sm,
   },
   authorBlock: {
     flexDirection: 'row',
@@ -300,21 +319,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: Spacing.sm,
   },
-  retryBtn: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 4,
-    paddingHorizontal: 10,
-    paddingVertical: 6,
-    borderRadius: 20,
-    minWidth: 64,
-    justifyContent: 'center',
-  },
-  retryLabel: {
-    fontFamily: 'Inter_600SemiBold',
-    fontSize: 12,
-  },
-  actionBtn: {
-    padding: 6,
+  iconBtn: {
+    padding: 8,
   },
 });
