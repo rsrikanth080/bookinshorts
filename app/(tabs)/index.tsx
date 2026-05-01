@@ -234,6 +234,7 @@ const styles = StyleSheet.create({
   },
   gridItem: {
     flex: 1,
+    maxWidth: '50%',
   },
   emptyState: {
     flex: 1,

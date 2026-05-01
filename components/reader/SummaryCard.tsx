@@ -128,11 +128,11 @@ export function SummaryCard({
             <View style={[styles.emptyState, { backgroundColor: colors.surfaceContainerLowest, borderRadius: Radius.lg }]}>
               <MaterialIcons name="auto-fix-high" size={28} color={colors.onSurfaceVariant} style={{ marginBottom: Spacing.sm }} />
               <Text style={[styles.emptyStateText, { color: colors.onSurfaceVariant }]}>
-                Summary not generated yet.{'\n'}Tap the retry icon to generate it now.
+                Summary not generated yet.{'\n'}Tap ↺ Retry to generate it now.
               </Text>
             </View>
           ) : (
-            <Text style={[styles.body, { color: colors.onSurfaceVariant }]}>
+            <Text style={[styles.body, { color: colors.onSurfaceVariant }]} numberOfLines={showCover ? 5 : 8}>
               {bodyText}
             </Text>
           )}
