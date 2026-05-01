@@ -11,6 +11,7 @@ import { getChunk, toggleBookmark } from '../../lib/db/chunks';
 import { getBook } from '../../lib/db/books';
 import type { Chunk } from '../../lib/db/chunks';
 import type { Book } from '../../lib/db/books';
+import { useSpeech, SPEECH_RATES, SPEECH_RATE_LABELS } from '../../lib/hooks/useSpeech';
 
 export default function FullContentScreen() {
   const { chunkId } = useLocalSearchParams<{ chunkId: string }>();
@@ -19,6 +20,9 @@ export default function FullContentScreen() {
   const [chunk, setChunk] = useState<Chunk | null>(null);
   const [book, setBook] = useState<Book | null>(null);
   const [isBookmarked, setIsBookmarked] = useState(false);
+  const [showSpeedPicker, setShowSpeedPicker] = useState(false);
+
+  const { isPlaying, rate, stop, toggle, restart, changeRate } = useSpeech();
 
   useEffect(() => {
     if (!chunkId) return;
@@ -31,6 +35,11 @@ export default function FullContentScreen() {
       }
     });
   }, [chunkId]);
+
+  // Stop narration when leaving the screen
+  useEffect(() => () => { stop(); }, []);
+
+  const narrationText = (chunk?.original_text?.trim() || chunk?.summary_text?.trim() || '');
 
   const handleBookmark = async () => {
     if (!chunkId) return;
@@ -67,7 +76,7 @@ export default function FullContentScreen() {
 
       <ScrollView
         style={styles.scroll}
-        contentContainerStyle={[styles.content, { paddingTop: insets.top + 72, paddingBottom: insets.bottom + 100 }]}
+        contentContainerStyle={[styles.content, { paddingTop: insets.top + 72, paddingBottom: insets.bottom + 160 }]}
         showsVerticalScrollIndicator={false}
       >
         {/* Chapter label */}
@@ -111,12 +120,81 @@ export default function FullContentScreen() {
         )}
       </ScrollView>
 
-      {/* Bottom continue button */}
+      {/* Bottom bar: player + continue */}
       <BlurView
         intensity={60}
         tint="light"
         style={[styles.bottomBar, { paddingBottom: insets.bottom + 8 }]}
       >
+        {/* Speed picker (pops up above player row) */}
+        {showSpeedPicker && (
+          <View style={[styles.speedPickerRow, { backgroundColor: Colors.surfaceContainerLowest, borderRadius: Radius.xl }]}>
+            <MaterialIcons name="speed" size={14} color={Colors.onSurfaceVariant} />
+            {SPEECH_RATES.map((r) => (
+              <TouchableOpacity
+                key={r}
+                onPress={() => { changeRate(r); setShowSpeedPicker(false); }}
+                style={[
+                  styles.speedChip,
+                  { backgroundColor: rate === r ? Colors.primary : Colors.surfaceContainerHigh },
+                ]}
+              >
+                <Text style={[styles.speedChipText, { color: rate === r ? Colors.onPrimary : Colors.onSurfaceVariant }]}>
+                  {SPEECH_RATE_LABELS[r]}
+                </Text>
+              </TouchableOpacity>
+            ))}
+          </View>
+        )}
+
+        {/* Player row */}
+        <View style={[styles.playerRow, { backgroundColor: Colors.surfaceContainerLowest, borderRadius: Radius.xl }]}>
+          {/* Restart */}
+          <TouchableOpacity
+            onPress={() => narrationText && restart(narrationText)}
+            style={[styles.ctrlBtn, { backgroundColor: Colors.surfaceContainerHigh }]}
+            hitSlop={8}
+          >
+            <MaterialIcons name="replay" size={18} color={Colors.onSurfaceVariant} />
+          </TouchableOpacity>
+
+          {/* Play / Pause */}
+          <TouchableOpacity
+            onPress={() => narrationText && toggle(narrationText)}
+            style={[styles.playBtn, { backgroundColor: Colors.primary }]}
+            hitSlop={8}
+          >
+            <MaterialIcons name={isPlaying ? 'pause' : 'play-arrow'} size={24} color={Colors.onPrimary} />
+          </TouchableOpacity>
+
+          {/* Stop */}
+          <TouchableOpacity
+            onPress={stop}
+            style={[styles.ctrlBtn, { backgroundColor: Colors.surfaceContainerHigh }]}
+            hitSlop={8}
+          >
+            <MaterialIcons name="stop" size={18} color={Colors.onSurfaceVariant} />
+          </TouchableOpacity>
+
+          {/* Spacer */}
+          <View style={{ flex: 1 }} />
+
+          {/* Speed pill */}
+          <TouchableOpacity
+            onPress={() => setShowSpeedPicker((v) => !v)}
+            style={[
+              styles.speedPill,
+              { backgroundColor: showSpeedPicker ? Colors.primary : Colors.surfaceContainerHigh },
+            ]}
+            hitSlop={6}
+          >
+            <Text style={[styles.speedPillText, { color: showSpeedPicker ? Colors.onPrimary : Colors.onSurfaceVariant }]}>
+              {SPEECH_RATE_LABELS[rate]}
+            </Text>
+          </TouchableOpacity>
+        </View>
+
+        {/* Continue Reading button */}
         <TouchableOpacity
           onPress={() => router.back()}
           style={[styles.continueBtn, { backgroundColor: Colors.primary }]}
@@ -205,12 +283,60 @@ const styles = StyleSheet.create({
     fontFamily: 'Inter_400Regular',
     fontSize: 12,
   },
+  // ── Bottom bar ──
   bottomBar: {
     position: 'absolute',
     bottom: 0, left: 0, right: 0,
     paddingHorizontal: Spacing.xl,
     paddingTop: Spacing.md,
+    gap: Spacing.sm,
     backgroundColor: 'rgba(248,249,250,0.85)',
+  },
+  speedPickerRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Spacing.sm,
+    paddingHorizontal: Spacing.lg,
+    paddingVertical: Spacing.sm,
+  },
+  speedChip: {
+    paddingHorizontal: 10,
+    paddingVertical: 5,
+    borderRadius: Radius.full,
+  },
+  speedChipText: {
+    fontFamily: 'Inter_600SemiBold',
+    fontSize: 12,
+  },
+  playerRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Spacing.sm,
+    paddingHorizontal: Spacing.md,
+    paddingVertical: Spacing.md,
+  },
+  ctrlBtn: {
+    width: 36,
+    height: 36,
+    borderRadius: 18,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  playBtn: {
+    width: 46,
+    height: 46,
+    borderRadius: 23,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  speedPill: {
+    paddingHorizontal: 10,
+    paddingVertical: 6,
+    borderRadius: Radius.full,
+  },
+  speedPillText: {
+    fontFamily: 'Inter_600SemiBold',
+    fontSize: 12,
   },
   continueBtn: {
     flexDirection: 'row',
