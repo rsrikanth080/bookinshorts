@@ -53,16 +53,19 @@ export function useSpeech() {
   return { isPlaying, rate, speak, stop, toggle, changeRate };
 }
 
-/** Build the text to narrate for a card (Option A: chapter → title → summary). */
+/** Build the text to narrate for a card (Option A: chapter → title → summary/original). */
 export function buildNarration(
   chapterLabel: string | null,
   summaryTitle: string | null,
   summaryText: string | null,
+  originalText?: string | null,
 ): string {
   const parts: string[] = [];
   // Skip generic LLM fallback values
   if (chapterLabel && chapterLabel !== 'KEY INSIGHT') parts.push(chapterLabel);
   if (summaryTitle && summaryTitle !== 'Summary') parts.push(summaryTitle);
-  if (summaryText) parts.push(summaryText);
+  // Use summary_text if available, else fall back to first 600 chars of original text
+  const body = summaryText?.trim() || (originalText?.trim() ? originalText.slice(0, 600) : null);
+  if (body) parts.push(body);
   return parts.join('. ') || 'No summary available for this page yet.';
 }

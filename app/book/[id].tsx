@@ -113,7 +113,7 @@ export default function ReaderScreen() {
   useEffect(() => { stopSpeech(); }, [currentIndex]);
 
   const handleToggleSpeech = (chunk: Chunk) => {
-    toggleSpeech(buildNarration(chunk.chapter_label, chunk.summary_title, chunk.summary_text));
+    toggleSpeech(buildNarration(chunk.chapter_label, chunk.summary_title, chunk.summary_text, chunk.original_text));
   };
 
   const handleSkipNext = () => {

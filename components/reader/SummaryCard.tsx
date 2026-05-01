@@ -52,7 +52,7 @@ export function SummaryCard({
 }: SummaryCardProps) {
   const [retrying, setRetrying] = useState(false);
   const [retryError, setRetryError] = useState<string | null>(null);
-  const [showAudio, setShowAudio] = useState(false);
+  const [showSpeedPicker, setShowSpeedPicker] = useState(false);
 
   const showCover = chunk.chunk_index === 0 && book.cover_image_path;
   const isQuoteCard = !showCover && chunk.key_quote;
@@ -71,20 +71,13 @@ export function SummaryCard({
     }
   };
 
-  const handleSpeakerPress = () => {
-    if (!isCurrentCard) return;
-    if (showAudio && isSpeaking) {
-      // Tap speaker while playing → stop + hide controls
-      onToggleSpeech();
-      setShowAudio(false);
-    } else if (!showAudio) {
-      // First tap → show controls + auto-play
-      setShowAudio(true);
-      if (!isSpeaking) onToggleSpeech();
-    } else {
-      // Controls visible, not playing → hide controls
-      setShowAudio(false);
-    }
+  const handleSpeedPress = () => {
+    setShowSpeedPicker((v) => !v);
+  };
+
+  const handleSelectRate = (r: SpeechRate) => {
+    onChangeRate(r);
+    setShowSpeedPicker(false);
   };
 
   return (
@@ -162,129 +155,108 @@ export function SummaryCard({
         {/* ── SPACER ── */}
         <View style={{ flex: 1 }} />
 
-        {/* ── AUDIO CONTROLS (visible when showAudio and this is current card) ── */}
-        {isCurrentCard && showAudio && (
-          <View style={[styles.audioBar, { backgroundColor: colors.surfaceContainerLowest, borderRadius: Radius.xl }]}>
-            {/* Speed chips */}
-            <View style={styles.speedRow}>
-              <MaterialIcons name="speed" size={14} color={colors.onSurfaceVariant} />
-              {SPEECH_RATES.map((r) => (
-                <TouchableOpacity
-                  key={r}
-                  onPress={() => onChangeRate(r)}
-                  style={[
-                    styles.speedChip,
-                    {
-                      backgroundColor: speechRate === r ? colors.primary : colors.surfaceContainerHigh,
-                    },
-                  ]}
-                >
-                  <Text style={[styles.speedChipText, { color: speechRate === r ? colors.onPrimary : colors.onSurfaceVariant }]}>
-                    {SPEECH_RATE_LABELS[r]}
-                  </Text>
-                </TouchableOpacity>
-              ))}
-            </View>
-
-            {/* Playback controls */}
-            <View style={styles.playbackRow}>
-              {/* Restart */}
+        {/* ── SPEED PICKER POPOVER (shown above player bar) ── */}
+        {showSpeedPicker && (
+          <View style={[styles.speedPickerRow, { backgroundColor: colors.surfaceContainerLowest, borderRadius: Radius.xl }]}>
+            <MaterialIcons name="speed" size={14} color={colors.onSurfaceVariant} />
+            {SPEECH_RATES.map((r) => (
               <TouchableOpacity
-                onPress={() => { if (isSpeaking) { onToggleSpeech(); setTimeout(onToggleSpeech, 100); } else { onToggleSpeech(); } }}
-                style={[styles.playbackBtn, { backgroundColor: colors.surfaceContainerHigh }]}
-                hitSlop={8}
+                key={r}
+                onPress={() => handleSelectRate(r)}
+                style={[
+                  styles.speedChip,
+                  { backgroundColor: speechRate === r ? colors.primary : colors.surfaceContainerHigh },
+                ]}
               >
-                <MaterialIcons name="replay" size={20} color={colors.onSurfaceVariant} />
+                <Text style={[styles.speedChipText, { color: speechRate === r ? colors.onPrimary : colors.onSurfaceVariant }]}>
+                  {SPEECH_RATE_LABELS[r]}
+                </Text>
               </TouchableOpacity>
-
-              {/* Play / Pause */}
-              <TouchableOpacity
-                onPress={onToggleSpeech}
-                style={[styles.playPauseBtn, { backgroundColor: colors.primary }]}
-                hitSlop={8}
-              >
-                <MaterialIcons
-                  name={isSpeaking ? 'pause' : 'play-arrow'}
-                  size={26}
-                  color={colors.onPrimary}
-                />
-              </TouchableOpacity>
-
-              {/* Skip to next card */}
-              <TouchableOpacity
-                onPress={() => { onSkipNext(); setShowAudio(false); }}
-                style={[styles.playbackBtn, { backgroundColor: colors.surfaceContainerHigh }]}
-                hitSlop={8}
-              >
-                <MaterialIcons name="skip-next" size={20} color={colors.onSurfaceVariant} />
-              </TouchableOpacity>
-            </View>
+            ))}
           </View>
         )}
 
-        {/* ── BOTTOM ROW ── */}
-        <View style={styles.bottomRow}>
-          <View style={styles.authorBlock}>
-            <View style={[styles.avatar, { backgroundColor: colors.secondaryContainer }]}>
-              <MaterialIcons name="person" size={18} color={colors.onSecondaryContainer} />
-            </View>
-            <View>
-              <Text style={[styles.authorName, { color: colors.onSurface }]} numberOfLines={1}>
-                {book.author || 'Unknown Author'}
-              </Text>
-              <Text style={[styles.readTime, { color: colors.onSurfaceVariant }]}>
-                {chunk.estimated_read_minutes ?? 4} min read
-              </Text>
-            </View>
+        {/* ── PLAYER BAR (always visible) ── */}
+        <View style={[styles.playerBar, { backgroundColor: colors.surfaceContainerLowest, borderRadius: Radius.xl }]}>
+          {/* Left cluster: restart + play/pause + skip */}
+          <View style={styles.playbackCluster}>
+            {/* Restart */}
+            <TouchableOpacity
+              onPress={() => {
+                if (isSpeaking) { onToggleSpeech(); setTimeout(onToggleSpeech, 100); }
+                else { onToggleSpeech(); }
+              }}
+              style={[styles.ctrlBtn, { backgroundColor: colors.surfaceContainerHigh }]}
+              hitSlop={8}
+            >
+              <MaterialIcons name="replay" size={18} color={colors.onSurfaceVariant} />
+            </TouchableOpacity>
+
+            {/* Play / Pause */}
+            <TouchableOpacity
+              onPress={onToggleSpeech}
+              style={[styles.playBtn, { backgroundColor: colors.primary }]}
+              hitSlop={8}
+            >
+              <MaterialIcons
+                name={isSpeaking ? 'pause' : 'play-arrow'}
+                size={24}
+                color={colors.onPrimary}
+              />
+            </TouchableOpacity>
+
+            {/* Skip next */}
+            <TouchableOpacity
+              onPress={onSkipNext}
+              style={[styles.ctrlBtn, { backgroundColor: colors.surfaceContainerHigh }]}
+              hitSlop={8}
+            >
+              <MaterialIcons name="skip-next" size={18} color={colors.onSurfaceVariant} />
+            </TouchableOpacity>
           </View>
 
-          <View style={styles.actions}>
+          {/* Divider */}
+          <View style={[styles.barDivider, { backgroundColor: colors.surfaceContainerHigh }]} />
+
+          {/* Right cluster: speed + retry + read full */}
+          <View style={styles.actionCluster}>
+            {/* Speed chip */}
+            <TouchableOpacity
+              onPress={handleSpeedPress}
+              style={[
+                styles.speedPill,
+                { backgroundColor: showSpeedPicker ? colors.primary : colors.surfaceContainerHigh },
+              ]}
+              hitSlop={6}
+            >
+              <MaterialIcons name="speed" size={13} color={showSpeedPicker ? colors.onPrimary : colors.onSurfaceVariant} />
+              <Text style={[styles.speedPillText, { color: showSpeedPicker ? colors.onPrimary : colors.onSurfaceVariant }]}>
+                {SPEECH_RATE_LABELS[speechRate]}
+              </Text>
+            </TouchableOpacity>
+
             {/* Retry */}
             <TouchableOpacity
               onPress={handleRetry}
               disabled={retrying}
-              style={[
-                styles.iconBtn,
-                isMissingContent && { backgroundColor: colors.primary, borderRadius: 20 },
-                { opacity: retrying ? 0.5 : 1 },
-              ]}
+              style={[styles.iconActionBtn, { opacity: retrying ? 0.5 : 1 }]}
               hitSlop={8}
             >
               {retrying ? (
-                <ActivityIndicator size="small" color={isMissingContent ? colors.onPrimary : colors.primary} />
+                <ActivityIndicator size="small" color={colors.primary} />
               ) : (
-                <MaterialIcons name="refresh" size={22} color={isMissingContent ? colors.onPrimary : colors.onSurfaceVariant} />
+                <MaterialIcons name="refresh" size={20} color={isMissingContent ? colors.primary : colors.onSurfaceVariant} />
               )}
             </TouchableOpacity>
 
-            {/* Open full text */}
-            <TouchableOpacity onPress={onShowFull} style={styles.iconBtn} hitSlop={8}>
-              <MaterialIcons name="open-in-new" size={22} color={colors.onSurfaceVariant} />
-            </TouchableOpacity>
-
-            {/* Speaker — highlighted teal when playing */}
+            {/* Read full passage */}
             <TouchableOpacity
-              onPress={handleSpeakerPress}
-              style={[
-                styles.iconBtn,
-                isCurrentCard && (isSpeaking || showAudio) && { backgroundColor: colors.primary, borderRadius: 20 },
-              ]}
-              hitSlop={8}
+              onPress={onShowFull}
+              style={[styles.readFullBtn, { backgroundColor: colors.secondaryContainer }]}
+              hitSlop={4}
             >
-              <MaterialIcons
-                name={isCurrentCard && isSpeaking ? 'volume-up' : 'volume-up'}
-                size={22}
-                color={isCurrentCard && (isSpeaking || showAudio) ? colors.onPrimary : colors.onSurfaceVariant}
-              />
-            </TouchableOpacity>
-
-            {/* Bookmark */}
-            <TouchableOpacity onPress={onBookmark} style={styles.iconBtn} hitSlop={8}>
-              <MaterialIcons
-                name={isBookmarked ? 'bookmark' : 'bookmark-border'}
-                size={24}
-                color={isBookmarked ? colors.primary : colors.onSurfaceVariant}
-              />
+              <Text style={[styles.readFullText, { color: colors.primary }]}>Full text</Text>
+              <MaterialIcons name="open-in-new" size={13} color={colors.primary} />
             </TouchableOpacity>
           </View>
         </View>
@@ -372,17 +344,14 @@ const styles = StyleSheet.create({
     fontSize: 12,
     lineHeight: 18,
   },
-  // ── Audio bar ──
-  audioBar: {
-    paddingHorizontal: Spacing.lg,
-    paddingVertical: Spacing.md,
-    marginBottom: Spacing.md,
-    gap: Spacing.md,
-  },
-  speedRow: {
+  // ── Speed picker ──
+  speedPickerRow: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: Spacing.sm,
+    paddingHorizontal: Spacing.lg,
+    paddingVertical: Spacing.sm,
+    marginBottom: 6,
   },
   speedChip: {
     paddingHorizontal: 10,
@@ -393,53 +362,71 @@ const styles = StyleSheet.create({
     fontFamily: 'Inter_600SemiBold',
     fontSize: 12,
   },
-  playbackRow: {
+  // ── Player bar ──
+  playerBar: {
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'center',
-    gap: Spacing.lg,
+    paddingHorizontal: Spacing.md,
+    paddingVertical: Spacing.md,
+    marginBottom: Spacing.sm,
+    gap: Spacing.md,
   },
-  playbackBtn: {
-    width: 40,
-    height: 40,
-    borderRadius: 20,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  playPauseBtn: {
-    width: 52,
-    height: 52,
-    borderRadius: 26,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  // ── Bottom row ──
-  bottomRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    paddingTop: Spacing.lg,
-    paddingBottom: Spacing.sm,
-  },
-  authorBlock: {
+  playbackCluster: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: Spacing.sm,
-    flex: 1,
   },
-  avatar: {
+  ctrlBtn: {
     width: 36,
     height: 36,
     borderRadius: 18,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  authorName: { fontFamily: 'Inter_600SemiBold', fontSize: 13 },
-  readTime: { fontFamily: 'Inter_400Regular', fontSize: 11 },
-  actions: {
+  playBtn: {
+    width: 46,
+    height: 46,
+    borderRadius: 23,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  barDivider: {
+    width: 1,
+    height: 28,
+    borderRadius: 1,
+  },
+  actionCluster: {
+    flex: 1,
     flexDirection: 'row',
     alignItems: 'center',
+    justifyContent: 'flex-end',
     gap: Spacing.sm,
   },
-  iconBtn: { padding: 8 },
+  speedPill: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+    paddingHorizontal: 9,
+    paddingVertical: 6,
+    borderRadius: Radius.full,
+  },
+  speedPillText: {
+    fontFamily: 'Inter_600SemiBold',
+    fontSize: 12,
+  },
+  iconActionBtn: {
+    padding: 8,
+  },
+  readFullBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+    paddingHorizontal: 10,
+    paddingVertical: 7,
+    borderRadius: Radius.full,
+  },
+  readFullText: {
+    fontFamily: 'Inter_600SemiBold',
+    fontSize: 12,
+  },
 });
