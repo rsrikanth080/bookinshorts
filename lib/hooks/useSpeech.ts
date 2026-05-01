@@ -13,14 +13,36 @@ export const SPEECH_RATE_LABELS: Record<SpeechRate, string> = {
 /**
  * Split text into sentence-sized chunks so we can save position and resume
  * from the same sentence after a pause (Android has no Speech.pause()).
+ *
+ * Strategy:
+ * 1. Split on sentence-ending punctuation OR paragraph/newline breaks.
+ * 2. Further split any chunk longer than MAX_WORDS words so that raw OCR
+ *    text (which often lacks punctuation) still gives fine-grained resume.
  */
+const MAX_CHUNK_WORDS = 40;
+
 function splitSentences(text: string): string[] {
-  // Replace sentence-ending punctuation + whitespace with a newline separator
-  return text
+  // Normalise: sentence endings and newlines all become \n separators
+  const raw = text
     .replace(/([.!?]+)\s+/g, '$1\n')
+    .replace(/\n+/g, '\n')
     .split('\n')
     .map((s) => s.trim())
     .filter((s) => s.length > 0);
+
+  // Break any chunk that exceeds MAX_CHUNK_WORDS into word-count pieces
+  const result: string[] = [];
+  for (const chunk of raw) {
+    const words = chunk.split(/\s+/);
+    if (words.length <= MAX_CHUNK_WORDS) {
+      result.push(chunk);
+    } else {
+      for (let i = 0; i < words.length; i += MAX_CHUNK_WORDS) {
+        result.push(words.slice(i, i + MAX_CHUNK_WORDS).join(' '));
+      }
+    }
+  }
+  return result;
 }
 
 export function useSpeech() {
