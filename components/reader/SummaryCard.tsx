@@ -215,12 +215,12 @@ export function SummaryCard({
             </TouchableOpacity>
           </View>
 
-          {/* Divider */}
-          <View style={[styles.barDivider, { backgroundColor: colors.surfaceContainerHigh }]} />
+          {/* Spacer */}
+          <View style={{ flex: 1 }} />
 
-          {/* Right cluster: speed + retry + read full */}
+          {/* Right cluster: speed + retry + open-full */}
           <View style={styles.actionCluster}>
-            {/* Speed chip */}
+            {/* Speed pill */}
             <TouchableOpacity
               onPress={handleSpeedPress}
               style={[
@@ -229,7 +229,6 @@ export function SummaryCard({
               ]}
               hitSlop={6}
             >
-              <MaterialIcons name="speed" size={13} color={showSpeedPicker ? colors.onPrimary : colors.onSurfaceVariant} />
               <Text style={[styles.speedPillText, { color: showSpeedPicker ? colors.onPrimary : colors.onSurfaceVariant }]}>
                 {SPEECH_RATE_LABELS[speechRate]}
               </Text>
@@ -249,14 +248,13 @@ export function SummaryCard({
               )}
             </TouchableOpacity>
 
-            {/* Read full passage */}
+            {/* Open full text */}
             <TouchableOpacity
               onPress={onShowFull}
-              style={[styles.readFullBtn, { backgroundColor: colors.secondaryContainer }]}
-              hitSlop={4}
+              style={styles.iconActionBtn}
+              hitSlop={8}
             >
-              <Text style={[styles.readFullText, { color: colors.primary }]}>Full text</Text>
-              <MaterialIcons name="open-in-new" size={13} color={colors.primary} />
+              <MaterialIcons name="open-in-new" size={20} color={colors.onSurfaceVariant} />
             </TouchableOpacity>
           </View>
         </View>
@@ -390,23 +388,15 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  barDivider: {
-    width: 1,
-    height: 28,
-    borderRadius: 1,
-  },
   actionCluster: {
     flex: 1,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'flex-end',
-    gap: Spacing.sm,
+    gap: 4,
   },
   speedPill: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 4,
-    paddingHorizontal: 9,
+    paddingHorizontal: 10,
     paddingVertical: 6,
     borderRadius: Radius.full,
   },
@@ -416,17 +406,5 @@ const styles = StyleSheet.create({
   },
   iconActionBtn: {
     padding: 8,
-  },
-  readFullBtn: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 4,
-    paddingHorizontal: 10,
-    paddingVertical: 7,
-    borderRadius: Radius.full,
-  },
-  readFullText: {
-    fontFamily: 'Inter_600SemiBold',
-    fontSize: 12,
   },
 });
