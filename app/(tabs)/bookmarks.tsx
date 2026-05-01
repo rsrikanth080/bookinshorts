@@ -1,28 +1,56 @@
 import React, { useCallback, useState } from 'react';
 import {
-  View, Text, FlatList, StyleSheet, TouchableOpacity, StatusBar,
+  View, Text, FlatList, StyleSheet, TouchableOpacity, StatusBar, Alert,
 } from 'react-native';
 import { useRouter, useFocusEffect } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { MaterialIcons } from '@expo/vector-icons';
 import { Colors, Spacing, Radius, Shadow } from '../../constants/theme';
 import { BottomNav } from '../../components/ui';
-import { getBookmarkedChunks } from '../../lib/db/chunks';
+import { getBookmarkedChunks, toggleBookmark } from '../../lib/db/chunks';
 import type { Chunk } from '../../lib/db/chunks';
 
 type BookmarkedChunk = Chunk & { book_title: string; book_author: string };
+
+// Accent colors for left-border visual differentiation per card
+const ACCENTS = ['#006684', '#5a3e8a', '#8a3e3e', '#3e7a4a', '#8a6a1a'];
+
+function getAccent(chunkIndex: number) {
+  return ACCENTS[chunkIndex % ACCENTS.length];
+}
 
 export default function BookmarksScreen() {
   const router = useRouter();
   const [bookmarks, setBookmarks] = useState<BookmarkedChunk[]>([]);
   const [loading, setLoading] = useState(true);
 
-  useFocusEffect(useCallback(() => {
+  const load = useCallback(() => {
     getBookmarkedChunks().then((data) => {
       setBookmarks(data as BookmarkedChunk[]);
       setLoading(false);
     });
-  }, []));
+  }, []);
+
+  useFocusEffect(useCallback(() => { load(); }, [load]));
+
+  const handleRemove = (chunk: BookmarkedChunk) => {
+    Alert.alert(
+      'Remove Bookmark',
+      `Remove "${chunk.summary_title || 'this insight'}" from your saved wisdom?`,
+      [
+        { text: 'Cancel', style: 'cancel' },
+        {
+          text: 'Remove',
+          style: 'destructive',
+          onPress: async () => {
+            await toggleBookmark(chunk.id);
+            // Remove from local state instantly (no reload needed)
+            setBookmarks((prev) => prev.filter((b) => b.id !== chunk.id));
+          },
+        },
+      ]
+    );
+  };
 
   // Group by book
   const grouped = bookmarks.reduce<Record<string, { title: string; author: string; chunks: BookmarkedChunk[] }>>((acc, b) => {
@@ -58,6 +86,13 @@ export default function BookmarksScreen() {
           <Text style={[styles.emptySubtitle, { color: Colors.onSurfaceVariant }]}>
             While reading, tap the bookmark icon on any card to save key insights here.
           </Text>
+          <TouchableOpacity
+            onPress={() => router.push('/(tabs)/')}
+            style={[styles.goLibraryBtn, { backgroundColor: Colors.primary }]}
+          >
+            <MaterialIcons name="auto-stories" size={16} color={Colors.onPrimary} />
+            <Text style={[styles.goLibraryText, { color: Colors.onPrimary }]}>Go to Library</Text>
+          </TouchableOpacity>
         </View>
       ) : (
         <FlatList
@@ -79,59 +114,97 @@ export default function BookmarksScreen() {
                     {group.title}
                   </Text>
                   <Text style={[styles.bookAuthor, { color: Colors.onSurfaceVariant }]}>
-                    {group.author} • {group.chunks.length} bookmark{group.chunks.length !== 1 ? 's' : ''}
+                    {group.author || 'Unknown Author'} • {group.chunks.length} bookmark{group.chunks.length !== 1 ? 's' : ''}
                   </Text>
                 </View>
               </View>
 
-              {/* Bookmark chunks */}
-              {group.chunks.map((chunk) => (
-                <TouchableOpacity
-                  key={chunk.id}
-                  onPress={() => router.push(`/content/${chunk.id}`)}
-                  style={[styles.chunkCard, { backgroundColor: Colors.surfaceContainerLowest }]}
-                  activeOpacity={0.85}
-                >
-                  {chunk.chapter_label && (
-                    <Text style={[styles.chunkChapter, { color: Colors.primary }]}>
-                      {chunk.chapter_label.toUpperCase()}
-                    </Text>
-                  )}
-                  <Text style={[styles.chunkTitle, { color: Colors.onSurface }]}>
-                    {chunk.summary_title ?? 'Key Insight'}
-                  </Text>
-                  {chunk.key_quote ? (
-                    <View style={[styles.quoteBlock, { borderLeftColor: Colors.primary }]}>
-                      <Text style={[styles.quoteText, { color: Colors.onSurfaceVariant }]} numberOfLines={3}>
-                        "{chunk.key_quote}"
-                      </Text>
+              {/* Bookmark cards */}
+              {group.chunks.map((chunk) => {
+                const accent = getAccent(chunk.chunk_index);
+                // Best available content: key_quote > summary_text > original_text snippet
+                const bodyText = chunk.key_quote || chunk.summary_text || chunk.original_text?.slice(0, 200) || null;
+                const isQuote = !!chunk.key_quote;
+
+                return (
+                  <View
+                    key={chunk.id}
+                    style={[styles.chunkCard, { backgroundColor: Colors.surfaceContainerLowest, borderLeftColor: accent }]}
+                  >
+                    {/* Top row: page badge + remove button */}
+                    <View style={styles.cardTopRow}>
+                      <View style={[styles.pageBadge, { backgroundColor: accent + '22' }]}>
+                        <Text style={[styles.pageBadgeText, { color: accent }]}>
+                          Page {chunk.chunk_index + 1}
+                        </Text>
+                      </View>
+                      <TouchableOpacity
+                        onPress={() => handleRemove(chunk)}
+                        style={styles.removeBtn}
+                        hitSlop={10}
+                      >
+                        <MaterialIcons name="bookmark" size={20} color={accent} />
+                      </TouchableOpacity>
                     </View>
-                  ) : (
-                    <Text style={[styles.summaryText, { color: Colors.onSurfaceVariant }]} numberOfLines={2}>
-                      {chunk.summary_text}
-                    </Text>
-                  )}
-                  <View style={styles.chunkFooter}>
-                    <MaterialIcons name="open-in-new" size={14} color={Colors.outline} />
-                    <Text style={[styles.readMore, { color: Colors.outline }]}>Read full passage</Text>
+
+                    {/* Chapter label */}
+                    {chunk.chapter_label && chunk.chapter_label !== 'KEY INSIGHT' && (
+                      <Text style={[styles.chunkChapter, { color: accent }]}>
+                        {chunk.chapter_label.toUpperCase()}
+                      </Text>
+                    )}
+
+                    {/* Title */}
+                    {chunk.summary_title && chunk.summary_title !== 'Summary' && (
+                      <Text style={[styles.chunkTitle, { color: Colors.onSurface }]}>
+                        {chunk.summary_title}
+                      </Text>
+                    )}
+
+                    {/* Body: quote or summary or raw text */}
+                    {bodyText ? (
+                      isQuote ? (
+                        <View style={[styles.quoteBlock, { borderLeftColor: accent }]}>
+                          <Text style={[styles.quoteText, { color: Colors.onSurfaceVariant }]} numberOfLines={4}>
+                            "{bodyText}"
+                          </Text>
+                        </View>
+                      ) : (
+                        <Text style={[styles.summaryText, { color: Colors.onSurfaceVariant }]} numberOfLines={4}>
+                          {bodyText}
+                        </Text>
+                      )
+                    ) : (
+                      <Text style={[styles.summaryText, { color: Colors.outline }]}>
+                        No summary yet — open the reader and tap ↺ Retry on this page.
+                      </Text>
+                    )}
+
+                    {/* Footer: open full text */}
+                    <TouchableOpacity
+                      onPress={() => router.push(`/content/${chunk.id}`)}
+                      style={styles.chunkFooter}
+                      hitSlop={6}
+                    >
+                      <MaterialIcons name="open-in-new" size={13} color={Colors.primary} />
+                      <Text style={[styles.readMore, { color: Colors.primary }]}>Read full passage</Text>
+                    </TouchableOpacity>
                   </View>
-                </TouchableOpacity>
-              ))}
+                );
+              })}
             </View>
           )}
           ListFooterComponent={
-            <View style={[styles.continueSection, { backgroundColor: Colors.surfaceContainerLow }]}>
-              <Text style={[styles.continueTitle, { color: Colors.onSurface }]}>Continue Reading</Text>
-              <Text style={[styles.continueSubtitle, { color: Colors.onSurfaceVariant }]}>
-                {groups.length} book{groups.length !== 1 ? 's' : ''} with bookmarked passages waiting for you.
-              </Text>
+            groups.length > 0 ? (
               <TouchableOpacity
                 onPress={() => router.push('/(tabs)/')}
-                style={[styles.resumeBtn, { backgroundColor: Colors.primary }]}
+                style={[styles.continueBtn, { backgroundColor: Colors.secondaryContainer }]}
+                activeOpacity={0.8}
               >
-                <Text style={[styles.resumeBtnText, { color: Colors.onPrimary }]}>Resume Library</Text>
+                <MaterialIcons name="auto-stories" size={18} color={Colors.primary} />
+                <Text style={[styles.continueBtnText, { color: Colors.primary }]}>Back to Library</Text>
               </TouchableOpacity>
-            </View>
+            ) : null
           }
         />
       )}
@@ -168,7 +241,7 @@ const styles = StyleSheet.create({
   appName: { fontFamily: 'Manrope_800ExtraBold', fontSize: 16 },
   list: {
     paddingHorizontal: Spacing.xl,
-    paddingBottom: 120,
+    paddingBottom: 140,
     gap: Spacing.xl,
   },
   bookGroup: { gap: Spacing.md },
@@ -186,6 +259,7 @@ const styles = StyleSheet.create({
     borderRadius: 10,
     alignItems: 'center',
     justifyContent: 'center',
+    flexShrink: 0,
   },
   bookCoverInitial: {
     fontFamily: 'Manrope_800ExtraBold',
@@ -197,19 +271,43 @@ const styles = StyleSheet.create({
   bookAuthor: { fontFamily: 'Inter_400Regular', fontSize: 12 },
   chunkCard: {
     borderRadius: Radius.xl,
+    borderLeftWidth: 4,
     padding: Spacing.lg,
     gap: Spacing.sm,
     ...Shadow.card,
+  },
+  cardTopRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 2,
+  },
+  pageBadge: {
+    paddingHorizontal: 8,
+    paddingVertical: 3,
+    borderRadius: Radius.full,
+  },
+  pageBadgeText: {
+    fontFamily: 'Inter_600SemiBold',
+    fontSize: 11,
+  },
+  removeBtn: {
+    padding: 4,
   },
   chunkChapter: {
     fontFamily: 'Manrope_700Bold',
     fontSize: 10,
     letterSpacing: 1.2,
   },
-  chunkTitle: { fontFamily: 'Inter_600SemiBold', fontSize: 15 },
+  chunkTitle: {
+    fontFamily: 'Inter_600SemiBold',
+    fontSize: 15,
+    lineHeight: 21,
+  },
   quoteBlock: {
     borderLeftWidth: 3,
     paddingLeft: Spacing.md,
+    paddingVertical: 2,
     marginTop: 2,
   },
   quoteText: {
@@ -228,26 +326,25 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 4,
     marginTop: 4,
+    paddingTop: 4,
   },
   readMore: {
-    fontFamily: 'Inter_400Regular',
+    fontFamily: 'Inter_500Medium',
     fontSize: 12,
   },
-  continueSection: {
-    borderRadius: Radius.xl,
-    padding: Spacing.xl,
-    gap: Spacing.md,
-    marginTop: Spacing.sm,
-  },
-  continueTitle: { fontFamily: 'Manrope_700Bold', fontSize: 18 },
-  continueSubtitle: { fontFamily: 'Inter_400Regular', fontSize: 14, lineHeight: 20 },
-  resumeBtn: {
-    paddingVertical: 12,
-    borderRadius: Radius.full,
+  continueBtn: {
+    flexDirection: 'row',
     alignItems: 'center',
-    marginTop: 4,
+    justifyContent: 'center',
+    gap: Spacing.sm,
+    paddingVertical: 14,
+    borderRadius: Radius.full,
+    marginTop: Spacing.md,
   },
-  resumeBtnText: { fontFamily: 'Inter_600SemiBold', fontSize: 14 },
+  continueBtnText: {
+    fontFamily: 'Inter_600SemiBold',
+    fontSize: 14,
+  },
   emptyState: {
     flex: 1,
     alignItems: 'center',
@@ -268,5 +365,18 @@ const styles = StyleSheet.create({
     fontSize: 14,
     textAlign: 'center',
     lineHeight: 22,
+  },
+  goLibraryBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Spacing.sm,
+    paddingHorizontal: Spacing.xl,
+    paddingVertical: 13,
+    borderRadius: Radius.full,
+    marginTop: Spacing.sm,
+  },
+  goLibraryText: {
+    fontFamily: 'Inter_600SemiBold',
+    fontSize: 14,
   },
 });
