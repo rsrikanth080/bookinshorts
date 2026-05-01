@@ -14,7 +14,7 @@ import { getChunksForBook, toggleBookmark } from '../../lib/db/chunks';
 import { updateBook } from '../../lib/db/books';
 import type { Book } from '../../lib/db/books';
 import type { Chunk } from '../../lib/db/chunks';
-import { processBookChunksWindow, SUMMARY_WINDOW_SIZE, SUMMARY_WINDOW_TRIGGER } from '../../lib/processing/queue';
+import { processBookChunksWindow, retryChunk, SUMMARY_WINDOW_SIZE, SUMMARY_WINDOW_TRIGGER } from '../../lib/processing/queue';
 
 const { height: SCREEN_HEIGHT } = Dimensions.get('screen'); // use 'screen' not 'window' to get full physical height
 
@@ -112,6 +112,12 @@ export default function ReaderScreen() {
       newVal ? next.add(chunkId) : next.delete(chunkId);
       return next;
     });
+  };
+
+  const handleRetry = async (chunkId: string) => {
+    await retryChunk(chunkId);
+    // Reload chunks so the updated summary is shown
+    load();
   };
 
   if (loading) {
@@ -277,6 +283,7 @@ export default function ReaderScreen() {
               isBookmarked={bookmarkedIds.has(chunk.id)}
               onBookmark={() => handleBookmark(chunk.id)}
               onShowFull={() => router.push(`/content/${chunk.id}`)}
+              onRetry={() => handleRetry(chunk.id)}
               colors={Colors}
               headerHeight={HEADER_HEIGHT}
               navHeight={NAV_HEIGHT}

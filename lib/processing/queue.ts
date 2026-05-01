@@ -192,6 +192,34 @@ export async function processBookChunks(
   return runProcessing(bookId, Infinity, onProgress);
 }
 
+/**
+ * Re-generate the summary for a single chunk.
+ * Resets it to 'processing', calls the LLM, saves the result.
+ * Throws if the LLM call fails so the caller can surface the error.
+ */
+export async function retryChunk(chunkId: string): Promise<void> {
+  const { getChunk } = await import('../db/chunks');
+  const chunk = await getChunk(chunkId);
+  if (!chunk) throw new Error('Chunk not found');
+
+  await updateChunk(chunkId, { processing_status: 'processing' });
+
+  try {
+    const summary = await summarizeChunk(chunk.original_text || '(no text extracted — please check the PDF)');
+    await updateChunk(chunkId, {
+      processing_status: 'done',
+      summary_title: summary.summary_title,
+      summary_text: summary.summary_text,
+      key_quote: summary.key_quote,
+      chapter_label: summary.chapter_label,
+      estimated_read_minutes: summary.estimated_read_minutes,
+    });
+  } catch (err) {
+    await updateChunk(chunkId, { processing_status: 'failed' });
+    throw err;
+  }
+}
+
 export async function resumeAllPendingBooks(): Promise<void> {
   const { getAllBooks } = await import('../db/books');
   const books = await getAllBooks();

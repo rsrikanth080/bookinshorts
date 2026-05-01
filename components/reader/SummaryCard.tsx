@@ -1,6 +1,6 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
-  View, Text, Image, TouchableOpacity, StyleSheet, Dimensions,
+  View, Text, Image, TouchableOpacity, StyleSheet, Dimensions, ActivityIndicator,
 } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
 import { Colors, Typography, Radius, Spacing } from '../../constants/theme';
@@ -17,6 +17,7 @@ interface SummaryCardProps {
   isBookmarked: boolean;
   onBookmark: () => void;
   onShowFull: () => void;
+  onRetry: () => Promise<void>;
   colors?: typeof Colors;
   headerHeight: number;
   navHeight: number;
@@ -29,12 +30,30 @@ export function SummaryCard({
   isBookmarked,
   onBookmark,
   onShowFull,
+  onRetry,
   colors = Colors,
   headerHeight,
   navHeight,
 }: SummaryCardProps) {
+  const [retrying, setRetrying] = useState(false);
+  const [retryError, setRetryError] = useState<string | null>(null);
+
   const showCover = chunk.chunk_index === 0 && book.cover_image_path;
   const isQuoteCard = !showCover && chunk.key_quote;
+  const bodyText = chunk.summary_text || (chunk.original_text?.trim() ? chunk.original_text.slice(0, 400) : null);
+  const isMissingContent = !bodyText;
+
+  const handleRetry = async () => {
+    setRetrying(true);
+    setRetryError(null);
+    try {
+      await onRetry();
+    } catch (err: any) {
+      setRetryError(err?.message ?? 'Retry failed. Check your AI settings.');
+    } finally {
+      setRetrying(false);
+    }
+  };
 
   return (
     <View
@@ -72,19 +91,37 @@ export function SummaryCard({
 
         {/* Title */}
         <Text style={[styles.title, { color: colors.onSurface }]}>
-          {chunk.summary_title ?? 'Key Insight'}
+          {chunk.summary_title || 'Key Insight'}
         </Text>
 
-        {/* Summary text */}
-        <Text style={[styles.body, { color: colors.onSurfaceVariant }]}>
-          {chunk.summary_text ?? chunk.original_text.slice(0, 300)}
-        </Text>
+        {/* Summary text OR empty-state with retry */}
+        {isMissingContent ? (
+          <View style={[styles.emptyState, { backgroundColor: colors.surfaceContainerLowest, borderRadius: Radius.lg }]}>
+            <MaterialIcons name="auto-fix-high" size={28} color={colors.onSurfaceVariant} style={{ marginBottom: Spacing.sm }} />
+            <Text style={[styles.emptyStateText, { color: colors.onSurfaceVariant }]}>
+              Summary not generated yet.{'\n'}Tap Retry to generate it now.
+            </Text>
+          </View>
+        ) : (
+          <Text style={[styles.body, { color: colors.onSurfaceVariant }]}>
+            {bodyText}
+          </Text>
+        )}
 
         {/* Quote card block */}
-        {isQuoteCard && (
+        {isQuoteCard && !isMissingContent && (
           <View style={[styles.quoteBlock, { borderLeftColor: colors.primary, backgroundColor: colors.surfaceContainerLowest }]}>
             <Text style={[styles.quoteText, { color: colors.onSurfaceVariant }]}>
               "{chunk.key_quote}"
+            </Text>
+          </View>
+        )}
+
+        {/* Retry error */}
+        {retryError && (
+          <View style={[styles.errorBubble, { backgroundColor: (colors as any).errorContainer ?? '#ffdad6', borderRadius: Radius.md }]}>
+            <Text style={[styles.errorText, { color: (colors as any).onErrorContainer ?? '#410002' }]} numberOfLines={3}>
+              {retryError}
             </Text>
           </View>
         )}
@@ -97,7 +134,7 @@ export function SummaryCard({
             </View>
             <View>
               <Text style={[styles.authorName, { color: colors.onSurface }]} numberOfLines={1}>
-                {book.author}
+                {book.author || 'Unknown Author'}
               </Text>
               <Text style={[styles.readTime, { color: colors.onSurfaceVariant }]}>
                 {chunk.estimated_read_minutes ?? 4} min read
@@ -106,6 +143,38 @@ export function SummaryCard({
           </View>
 
           <View style={styles.actions}>
+            {/* Retry button — always visible */}
+            <TouchableOpacity
+              onPress={handleRetry}
+              disabled={retrying}
+              style={[
+                styles.retryBtn,
+                {
+                  backgroundColor: isMissingContent ? colors.primary : colors.secondaryContainer,
+                  opacity: retrying ? 0.6 : 1,
+                },
+              ]}
+              hitSlop={8}
+            >
+              {retrying ? (
+                <ActivityIndicator size="small" color={isMissingContent ? colors.onPrimary : colors.primary} />
+              ) : (
+                <>
+                  <MaterialIcons
+                    name="refresh"
+                    size={15}
+                    color={isMissingContent ? colors.onPrimary : colors.primary}
+                  />
+                  <Text style={[
+                    styles.retryLabel,
+                    { color: isMissingContent ? colors.onPrimary : colors.primary },
+                  ]}>
+                    Retry
+                  </Text>
+                </>
+              )}
+            </TouchableOpacity>
+
             <TouchableOpacity onPress={onShowFull} style={styles.actionBtn} hitSlop={8}>
               <MaterialIcons name="open-in-new" size={20} color={colors.onSurfaceVariant} />
             </TouchableOpacity>
@@ -161,6 +230,19 @@ const styles = StyleSheet.create({
     lineHeight: 26,
     marginBottom: Spacing.lg,
   },
+  emptyState: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingVertical: Spacing.xl,
+    paddingHorizontal: Spacing.lg,
+    marginBottom: Spacing.lg,
+  },
+  emptyStateText: {
+    fontFamily: 'Inter_400Regular',
+    fontSize: 14,
+    lineHeight: 22,
+    textAlign: 'center',
+  },
   quoteBlock: {
     borderLeftWidth: 4,
     paddingLeft: Spacing.lg,
@@ -175,6 +257,16 @@ const styles = StyleSheet.create({
     fontSize: 14,
     lineHeight: 22,
     fontStyle: 'italic',
+  },
+  errorBubble: {
+    paddingHorizontal: Spacing.lg,
+    paddingVertical: Spacing.sm,
+    marginBottom: Spacing.md,
+  },
+  errorText: {
+    fontFamily: 'Inter_400Regular',
+    fontSize: 12,
+    lineHeight: 18,
   },
   bottomRow: {
     flexDirection: 'row',
@@ -206,7 +298,21 @@ const styles = StyleSheet.create({
   actions: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: Spacing.md,
+    gap: Spacing.sm,
+  },
+  retryBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+    paddingHorizontal: 10,
+    paddingVertical: 6,
+    borderRadius: 20,
+    minWidth: 64,
+    justifyContent: 'center',
+  },
+  retryLabel: {
+    fontFamily: 'Inter_600SemiBold',
+    fontSize: 12,
   },
   actionBtn: {
     padding: 6,
