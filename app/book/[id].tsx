@@ -15,6 +15,7 @@ import { updateBook } from '../../lib/db/books';
 import type { Book } from '../../lib/db/books';
 import type { Chunk } from '../../lib/db/chunks';
 import { processBookChunksWindow, retryChunk, SUMMARY_WINDOW_SIZE, SUMMARY_WINDOW_TRIGGER } from '../../lib/processing/queue';
+import { useSpeech, buildNarration } from '../../lib/hooks/useSpeech';
 
 const { height: SCREEN_HEIGHT } = Dimensions.get('screen'); // use 'screen' not 'window' to get full physical height
 
@@ -104,6 +105,24 @@ export default function ReaderScreen() {
       processBookChunksWindow(currentBook.id, SUMMARY_WINDOW_SIZE).catch(console.warn);
     }
   }, []);
+
+  // ── Voice narration ──
+  const { isPlaying, rate, stop: stopSpeech, toggle: toggleSpeech, changeRate } = useSpeech();
+
+  // Stop narration whenever the user swipes to a different card
+  useEffect(() => { stopSpeech(); }, [currentIndex]);
+
+  const handleToggleSpeech = (chunk: Chunk) => {
+    toggleSpeech(buildNarration(chunk.chapter_label, chunk.summary_title, chunk.summary_text));
+  };
+
+  const handleSkipNext = () => {
+    stopSpeech();
+    const nextIndex = currentIndex + 1;
+    if (nextIndex < chunks.length) {
+      flatListRef.current?.scrollToIndex({ index: nextIndex, animated: true });
+    }
+  };
 
   const handleBookmark = async (chunkId: string) => {
     const newVal = await toggleBookmark(chunkId);
@@ -284,6 +303,12 @@ export default function ReaderScreen() {
               onBookmark={() => handleBookmark(chunk.id)}
               onShowFull={() => router.push(`/content/${chunk.id}`)}
               onRetry={() => handleRetry(chunk.id)}
+              isCurrentCard={chunk.chunk_index === currentIndex}
+              isSpeaking={isPlaying && chunk.chunk_index === currentIndex}
+              onToggleSpeech={() => handleToggleSpeech(chunk)}
+              onSkipNext={handleSkipNext}
+              speechRate={rate}
+              onChangeRate={changeRate}
               colors={Colors}
               headerHeight={HEADER_HEIGHT}
               navHeight={NAV_HEIGHT}
