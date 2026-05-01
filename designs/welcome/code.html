@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary": "#6b3a00",
+                    "on-error-container": "#93000a",
+                    "on-surface": "#191c1d",
+                    "on-tertiary": "#ffffff",
+                    "inverse-primary": "#87d0f2",
+                    "surface-bright": "#f8f9fa",
+                    "on-primary-fixed": "#001f2a",
+                    "on-primary-fixed-variant": "#004d64",
+                    "primary-fixed": "#bee9ff",
+                    "on-secondary-fixed-variant": "#314a56",
+                    "secondary-fixed": "#cbe7f6",
+                    "surface-container-low": "#f3f4f5",
+                    "on-primary": "#ffffff",
+                    "primary": "#004d64",
+                    "surface-container-lowest": "#ffffff",
+                    "outline-variant": "#bfc8cd",
+                    "surface-tint": "#016684",
+                    "on-tertiary-fixed-variant": "#6b3b00",
+                    "on-secondary-container": "#4e6875",
+                    "inverse-surface": "#2e3132",
+                    "tertiary-fixed": "#ffdcc0",
+                    "error-container": "#ffdad6",
+                    "error": "#ba1a1a",
+                    "on-secondary": "#ffffff",
+                    "inverse-on-surface": "#f0f1f2",
+                    "on-tertiary-container": "#ffcfa6",
+                    "surface": "#f8f9fa",
+                    "background": "#f8f9fa",
+                    "on-tertiary-fixed": "#2d1600",
+                    "on-background": "#191c1d",
+                    "primary-container": "#006684",
+                    "on-surface-variant": "#3f484d",
+                    "tertiary-fixed-dim": "#ffb876",
+                    "secondary-fixed-dim": "#afcbd9",
+                    "outline": "#70787e",
+                    "on-error": "#ffffff",
+                    "surface-variant": "#e1e3e4",
+                    "on-primary-container": "#a2e1ff",
+                    "tertiary-container": "#885116",
+                    "surface-container": "#edeeef",
+                    "surface-container-highest": "#e1e3e4",
+                    "surface-container-high": "#e7e8e9",
+                    "on-secondary-fixed": "#021e29",
+                    "surface-dim": "#d9dadb",
+                    "secondary": "#48626f",
+                    "secondary-container": "#cbe7f6",
+                    "primary-fixed-dim": "#87d0f2"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "1.5rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Manrope"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .editorial-gradient {
+            background: linear-gradient(135deg, #004d64 0%, #006684 100%);
+        }
+        .soft-elevation {
+            box-shadow: 0 24px 48px -12px rgba(25, 28, 29, 0.06);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface font-body text-on-surface min-h-screen flex flex-col items-center justify-center overflow-hidden selection:bg-secondary-container">
+<!-- Subtle Architectural Background Element -->
+<div class="absolute inset-0 z-0 pointer-events-none">
+<div class="absolute top-[-10%] right-[-10%] w-[60%] h-[60%] rounded-full bg-secondary-container/20 blur-[120px]"></div>
+<div class="absolute bottom-[-5%] left-[-5%] w-[40%] h-[40%] rounded-full bg-primary-container/10 blur-[100px]"></div>
+</div>
+<!-- Main Canvas -->
+<main class="relative z-10 w-full max-w-md mx-auto px-8 flex flex-col items-center justify-between h-[795px]">
+<!-- Brand Header (Subtle) -->
+<div class="w-full text-center mt-8">
+<h1 class="font-headline font-extrabold text-primary text-xl tracking-tighter">
+                BookInShorts
+            </h1>
+</div>
+<!-- Artistic Content Section -->
+<div class="flex-1 flex flex-col items-center justify-center w-full space-y-12">
+<!-- Hero Illustration/Abstract Graphic -->
+<div class="relative w-full aspect-square flex items-center justify-center">
+<!-- Outer Glass Layer -->
+<div class="absolute inset-0 bg-surface-container-lowest rounded-xl soft-elevation scale-95 opacity-50"></div>
+<!-- Main Graphic Container -->
+<div class="relative w-[85%] h-[85%] rounded-xl overflow-hidden bg-surface-container-low flex items-center justify-center">
+<img alt="Editorial Book" class="w-full h-full object-cover" data-alt="Minimalist artistic close-up of a premium book with clean white cover, casting a soft shadow on a textured light grey surface" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC6EgPbIDRxUNIHVmNO18JRrJ5OgKLdc5zqcE6PvdtGc01es-IlBISU-URLwfY0T_5v70tFRMEAlQwpTkXRIvydLmgOo_Z4wl2EBAq7s07H3wFSK502tHKfh2KBncR-f1ncI-DoVYWzeXSju5TMdO1hM9tFk4BSq7c7sqqtXeSlDlroyZwcuPyi5koaYB1WMZ-XEWUQMlSmnVgD2p8ky23C37nCdjTSIhtc6kdfhILFF2n9aqIfVA-r29Xeci2T7Z2ncRl2V1WdkGtr"/>
+<!-- Decorative Floating Elements (Asymmetric) -->
+<div class="absolute top-4 right-4 bg-surface/90 backdrop-blur-md p-3 rounded-xl soft-elevation">
+<span class="material-symbols-outlined text-primary text-2xl">auto_stories</span>
+</div>
+<!-- Subtle Gradient Overlay for depth -->
+<div class="absolute inset-0 bg-gradient-to-t from-on-surface/10 to-transparent"></div>
+</div>
+</div>
+<!-- Copy Group -->
+<div class="text-center space-y-4">
+<h2 class="font-headline font-bold text-4xl text-on-surface tracking-tight leading-tight">
+                    Your Personal Curator
+                </h2>
+<p class="text-on-surface-variant text-lg leading-relaxed max-w-[280px] mx-auto">
+                    Transform your PDFs into bite-sized, digestible insights.
+                </p>
+</div>
+</div>
+<!-- Footer Action -->
+<div class="w-full pb-12 space-y-8">
+<!-- Progress indicator (Small detail for UX) -->
+<div class="flex justify-center space-x-2">
+<div class="h-1.5 w-8 rounded-full editorial-gradient"></div>
+<div class="h-1.5 w-1.5 rounded-full bg-surface-container-high"></div>
+<div class="h-1.5 w-1.5 rounded-full bg-surface-container-high"></div>
+</div>
+<button class="w-full py-5 rounded-full editorial-gradient text-on-primary font-bold text-lg soft-elevation transition-all active:scale-95 hover:opacity-90">
+                Get Started
+            </button>
+<!-- Minimal Secondary Navigation -->
+<div class="text-center">
+<button class="text-on-surface-variant font-medium text-sm hover:text-primary transition-colors">
+                    Already have an account? Log in
+                </button>
+</div>
+</div>
+</main>
+<!-- Navigation Shell (Suppressed as per "The Destination Rule" for onboarding) -->
+<!-- The user is in a focused onboarding journey, so BottomNavBar and TopAppBar components from JSON are omitted to prioritize focus. -->
+</body></html>

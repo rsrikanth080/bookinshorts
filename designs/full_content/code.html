@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>BookInShorts - Reading Mode</title>
+<!-- Google Fonts: Manrope & Inter -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-bright": "#f8f9fa",
+                    "on-secondary": "#ffffff",
+                    "on-primary-container": "#a2e1ff",
+                    "on-error": "#ffffff",
+                    "error": "#ba1a1a",
+                    "surface-dim": "#d9dadb",
+                    "primary-fixed-dim": "#87d0f2",
+                    "on-tertiary": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "secondary-fixed-dim": "#afcbd9",
+                    "background": "#f8f9fa",
+                    "on-primary": "#ffffff",
+                    "on-background": "#191c1d",
+                    "on-secondary-fixed": "#021e29",
+                    "inverse-on-surface": "#f0f1f2",
+                    "surface-tint": "#016684",
+                    "primary": "#004d64",
+                    "on-primary-fixed": "#001f2a",
+                    "on-surface-variant": "#3f484d",
+                    "surface-container-low": "#f3f4f5",
+                    "on-primary-fixed-variant": "#004d64",
+                    "secondary": "#48626f",
+                    "surface-container": "#edeeef",
+                    "surface-container-high": "#e7e8e9",
+                    "secondary-fixed": "#cbe7f6",
+                    "tertiary-fixed": "#ffdcc0",
+                    "inverse-surface": "#2e3132",
+                    "secondary-container": "#cbe7f6",
+                    "surface": "#f8f9fa",
+                    "on-tertiary-fixed": "#2d1600",
+                    "surface-container-lowest": "#ffffff",
+                    "on-tertiary-container": "#ffcfa6",
+                    "on-tertiary-fixed-variant": "#6b3b00",
+                    "on-secondary-fixed-variant": "#314a56",
+                    "surface-variant": "#e1e3e4",
+                    "primary-fixed": "#bee9ff",
+                    "on-error-container": "#93000a",
+                    "inverse-primary": "#87d0f2",
+                    "tertiary": "#6b3a00",
+                    "tertiary-fixed-dim": "#ffb876",
+                    "on-secondary-container": "#4e6875",
+                    "primary-container": "#006684",
+                    "outline": "#70787e",
+                    "tertiary-container": "#885116",
+                    "surface-container-highest": "#e1e3e4",
+                    "on-surface": "#191c1d",
+                    "outline-variant": "#bfc8cd"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "1.5rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Manrope"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        .reading-content p {
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface font-body text-on-surface selection:bg-secondary-fixed selection:text-on-secondary-fixed">
+<!-- TopAppBar - Mapped from Shared Components JSON -->
+<header class="fixed top-0 w-full z-50 flex items-center justify-between px-6 py-4 bg-slate-50/80 dark:bg-slate-950/80 backdrop-blur-xl no-border bg-slate-100 dark:bg-slate-900 flat no shadows">
+<div class="flex items-center gap-4">
+<button class="p-2 -ml-2 text-cyan-900 dark:text-cyan-100 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-colors rounded-full Active: scale-95 duration-200">
+<span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
+</button>
+<h1 class="font-['Manrope'] font-bold text-lg text-cyan-900 dark:text-cyan-100 truncate max-w-[200px] md:max-w-md">The Psychology of Money</h1>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 text-cyan-900 dark:text-cyan-100 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-colors rounded-full">
+<span class="material-symbols-outlined" data-icon="text_fields">text_fields</span>
+</button>
+<button class="p-2 text-cyan-900 dark:text-cyan-100 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-colors rounded-full">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+</div>
+</header>
+<!-- Reading Canvas -->
+<main class="relative pt-24 pb-32 px-6 md:px-0">
+<div class="max-w-2xl mx-auto">
+<!-- Metadata Header -->
+<div class="mb-12">
+<div class="inline-flex items-center px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant text-xs font-medium mb-6 uppercase tracking-widest">
+                    Chapter 4: Confounding Compounding
+                </div>
+<h2 class="font-headline font-extrabold text-4xl md:text-5xl leading-tight text-on-surface mb-6">
+                    The Lessons of Ice Ages
+                </h2>
+<div class="flex items-center gap-4 text-on-surface-variant font-medium text-sm">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px]" data-icon="timer">timer</span>
+<span>12 min read</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px]" data-icon="menu_book">menu_book</span>
+<span>Morgan Housel</span>
+</div>
+</div>
+</div>
+<!-- Content Hero Image (Asymmetric Placement) -->
+<div class="mb-12 -mx-4 md:mx-0 overflow-hidden rounded-xl bg-surface-container-low aspect-[16/9]">
+<img alt="Compounding visual representation" class="w-full h-full object-cover grayscale opacity-80" data-alt="Abstract minimalist photography of a geometric crystalline structure with deep shadows and high contrast morning light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCslYjvH1HNmC4rKUee_am62hfsaowqpH8IZJodmSczC9Q8WibjL76xSw3sJMpAumJaa_VFvPp9PX-1wOj64rac3htN8tlMh7pEH8d1nZyvgArlaeF0bjwxrtn1tsawj0xndGAOfoOrGqVSIrH3uiL9ocvIT3U8FUEgKtCHA_dNN6tyD7IOHhRwLo6COpiFfY0D-sQ69fsqnnOHAfwd_00krWeqHxpNFVe79TheqHqgNyPPc6XHFIe_2grSiKrkGl79YMXH4krveKVj"/>
+</div>
+<!-- Reading Body Content -->
+<article class="reading-content font-body text-lg md:text-xl text-on-surface/90">
+<p>
+                    There are many things in life that are simple but not easy. Compounding is the foremost example of this. Our brains are not designed to understand the exponential growth that occurs when small changes are applied consistently over long periods. 
+                </p>
+<p>
+                    Consider the ice ages. For centuries, geologists assumed that ice ages were caused by massive, catastrophic changes in weather—extreme cold that froze the planet. But it turns out that wasn't the case at all. The driver was much more subtle.
+                </p>
+<!-- Pull Quote - Using Tonal Layering (No Borders) -->
+<div class="my-12 p-8 rounded-xl bg-surface-container-lowest shadow-sm relative">
+<span class="absolute top-4 left-4 font-headline text-6xl text-primary/10 select-none">"</span>
+<blockquote class="font-headline font-bold text-2xl text-primary leading-snug relative z-10 italic">
+                        It’s not necessarily the amount of snow that causes ice sheets to form; it’s the fact that the snow, however little, lasts.
+                    </blockquote>
+</div>
+<p>
+                    The science of ice ages, as discovered by Milutin Milankovitch, suggests that it was actually cool summers—not cold winters—that allowed the ice to grow. When summers weren't warm enough to melt the previous winter's snow, the base layer remained. Each subsequent winter added to it, layer by layer, century by century.
+                </p>
+<p>
+                    This is the secret of compounding. It is the ability for a small advantage to be preserved and built upon. In investing, it isn't about making the single highest return in one year; it's about earning pretty good returns that you can stick with and which can be repeated for the longest period of time.
+                </p>
+<!-- The "No-Line" Rule Applied to Section Separation -->
+<div class="h-1 w-24 bg-primary/20 rounded-full my-12 mx-auto"></div>
+<p>
+                    Warren Buffett is the quintessential example. Most people focus on his investment strategy, but his real secret is time. He has been a professional investor for over three-quarters of a century. If he had started at age 30 and retired at age 60, few people would have ever heard of him. 
+                </p>
+<p>
+                    His skill is investing, but his secret is time. That is how compounding works. The math isn't intuitive, but the results are undeniable.
+                </p>
+</article>
+<!-- Bottom Reading Progress / Finish Section -->
+<section class="mt-24 p-12 rounded-xl bg-surface-container-low text-center">
+<div class="w-16 h-16 bg-primary-container text-on-primary-container rounded-xl flex items-center justify-center mx-auto mb-6">
+<span class="material-symbols-outlined text-3xl" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<h3 class="font-headline font-bold text-2xl mb-2 text-on-surface">You've reached the end</h3>
+<p class="text-on-surface-variant mb-8">Ready to apply these insights to your portfolio?</p>
+<div class="flex flex-col md:flex-row gap-4 justify-center">
+<button class="px-8 py-4 bg-primary text-on-primary rounded-full font-bold flex items-center justify-center gap-2 transition-transform active:scale-95 shadow-lg shadow-primary/10">
+<span>Save Insights</span>
+<span class="material-symbols-outlined text-sm" data-icon="bookmark">bookmark</span>
+</button>
+<button class="px-8 py-4 bg-secondary-container text-on-secondary-container rounded-full font-bold transition-transform active:scale-95">
+                        Next Chapter
+                    </button>
+</div>
+</section>
+</div>
+</main>
+<!-- Floating Action Element (Optional Reading Aid) - Suppressed per rules for details screens -->
+<!-- Navigation Shell Suppressed per "Task-Focused" rule to maximize reading space -->
+</body></html>

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Bookmarks - BookInShorts</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-bright": "#f8f9fa",
+                        "on-secondary": "#ffffff",
+                        "on-primary-container": "#a2e1ff",
+                        "on-error": "#ffffff",
+                        "error": "#ba1a1a",
+                        "surface-dim": "#d9dadb",
+                        "primary-fixed-dim": "#87d0f2",
+                        "on-tertiary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "secondary-fixed-dim": "#afcbd9",
+                        "background": "#f8f9fa",
+                        "on-primary": "#ffffff",
+                        "on-background": "#191c1d",
+                        "on-secondary-fixed": "#021e29",
+                        "inverse-on-surface": "#f0f1f2",
+                        "surface-tint": "#016684",
+                        "primary": "#004d64",
+                        "on-primary-fixed": "#001f2a",
+                        "on-surface-variant": "#3f484d",
+                        "surface-container-low": "#f3f4f5",
+                        "on-primary-fixed-variant": "#004d64",
+                        "secondary": "#48626f",
+                        "surface-container": "#edeeef",
+                        "surface-container-high": "#e7e8e9",
+                        "secondary-fixed": "#cbe7f6",
+                        "tertiary-fixed": "#ffdcc0",
+                        "inverse-surface": "#2e3132",
+                        "secondary-container": "#cbe7f6",
+                        "surface": "#f8f9fa",
+                        "on-tertiary-fixed": "#2d1600",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-container": "#ffcfa6",
+                        "on-tertiary-fixed-variant": "#6b3b00",
+                        "on-secondary-fixed-variant": "#314a56",
+                        "surface-variant": "#e1e3e4",
+                        "primary-fixed": "#bee9ff",
+                        "on-error-container": "#93000a",
+                        "inverse-primary": "#87d0f2",
+                        "tertiary": "#6b3a00",
+                        "tertiary-fixed-dim": "#ffb876",
+                        "on-secondary-container": "#4e6875",
+                        "primary-container": "#006684",
+                        "outline": "#70787e",
+                        "tertiary-container": "#885116",
+                        "surface-container-highest": "#e1e3e4",
+                        "on-surface": "#191c1d",
+                        "outline-variant": "#bfc8cd"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3 { font-family: 'Manrope', sans-serif; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface min-h-screen">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 flex items-center justify-between px-6 py-4 bg-slate-50/80 backdrop-blur-xl no-border bg-slate-100">
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-cyan-900 p-2 hover:bg-slate-200/50 rounded-full transition-colors Active: scale-95 duration-200" data-icon="arrow_back">arrow_back</button>
+<h1 class="font-['Manrope'] font-bold text-lg text-cyan-900">Bookmarks</h1>
+</div>
+<div class="font-['Manrope'] font-extrabold text-xl text-cyan-900">BookInShorts</div>
+</header>
+<main class="pt-24 pb-32 px-6 max-w-2xl mx-auto">
+<!-- Editorial Header Section -->
+<div class="mb-12">
+<span class="text-primary font-bold tracking-widest text-xs uppercase mb-2 block">Personal Collection</span>
+<h2 class="text-4xl font-extrabold text-on-surface leading-tight mb-4">Saved Wisdom</h2>
+<div class="h-1 w-12 bg-primary rounded-full"></div>
+</div>
+<!-- Book Group 1 -->
+<section class="mb-10">
+<div class="flex items-center gap-4 mb-6">
+<div class="w-16 h-24 rounded-lg bg-surface-container-high overflow-hidden shadow-sm flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Modern minimalist book cover design with bold typography and abstract geometric shapes in muted teal" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBkDSFc0BrgDMdZjU51v7Yrf-cCwzq8TnPYYrPyoJMgqNAQSjdl38oIwyu3BmoDKVzisJ4Wo5479BvbHl3pAKnrfPyTyvmnjAWhj9RDJwfvbrPObtlOE4eTQqjytdZEM0vvR3pccy5XnpopEHOQd8kWcD8ojv0CCgO9l8nzvGba97PcXBT1CjPPb3QWgUI_CDfRx5nAgHBDbeoCV6mJNVvO7abipgKFwci-mspv72fn7x0u4V0JL6QrVGkwL7uMoqdYyURfyFJ0BkCq"/>
+</div>
+<div>
+<h3 class="text-xl font-bold text-on-surface">The Psychology of Money</h3>
+<p class="text-sm text-on-surface-variant">Morgan Housel • 4 bookmarks</p>
+</div>
+</div>
+<div class="space-y-4">
+<!-- Bookmark Card 1 -->
+<div class="bg-surface-container-lowest p-6 rounded-xl transition-all active:scale-[0.98] cursor-pointer shadow-[0_4px_24px_-4px_rgba(25,28,29,0.04)]">
+<div class="flex justify-between items-start mb-3">
+<span class="text-[10px] font-bold text-primary px-2 py-1 bg-primary-fixed rounded-full">Chapter 3: Never Enough</span>
+<span class="material-symbols-outlined text-primary text-xl" style="font-variation-settings: 'FILL' 1;">bookmark</span>
+</div>
+<p class="text-on-surface leading-relaxed font-medium">"The hardest financial skill is getting the goalpost to stop moving."</p>
+<p class="text-on-surface-variant text-sm mt-2 line-clamp-2 opacity-70">Modern capitalism is a pro at two things: generating wealth and generating envy...</p>
+</div>
+<!-- Bookmark Card 2 -->
+<div class="bg-surface-container-lowest p-6 rounded-xl transition-all active:scale-[0.98] cursor-pointer shadow-[0_4px_24px_-4px_rgba(25,28,29,0.04)]">
+<div class="flex justify-between items-start mb-3">
+<span class="text-[10px] font-bold text-primary px-2 py-1 bg-primary-fixed rounded-full">Chapter 7: Freedom</span>
+<span class="material-symbols-outlined text-primary text-xl" style="font-variation-settings: 'FILL' 1;">bookmark</span>
+</div>
+<p class="text-on-surface leading-relaxed font-medium">"Doing what you want, when you want, with who you want, for as long as you want, is the highest dividend money pays."</p>
+</div>
+</div>
+</section>
+<!-- Book Group 2 -->
+<section class="mb-10">
+<div class="flex items-center gap-4 mb-6">
+<div class="w-16 h-24 rounded-lg bg-surface-container-high overflow-hidden shadow-sm flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Editorial book cover with artistic brush strokes and elegant serif font on a cream textured background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD3PKhtzPBj7a4VWyGHaAJJr4z5gicuUOy7iuz3B21PApcDOpeuIhl3sPkuBpGYhfxuMNwPeKAcr0sPtV_MdEpuyPPJ2ivFGhhzd2qEcjBimgedJeQH-coABElHxHpTLYPCCVLt9W-VagmjGLBLP4Y0ULXfgepT8yM_a-iXMvp2Aj2IjTc_DsJ1YKA4BFvvjK_tEvdFarz034aQ9wBBfYbLiP4s2QlpZbBE4UwfVFZCNukmLt2yDZ0rnk5Qh0mrZLkwzWLUPWUUgVxm"/>
+</div>
+<div>
+<h3 class="text-xl font-bold text-on-surface">Atomic Habits</h3>
+<p class="text-sm text-on-surface-variant">James Clear • 2 bookmarks</p>
+</div>
+</div>
+<div class="space-y-4">
+<div class="bg-surface-container-lowest p-6 rounded-xl transition-all active:scale-[0.98] cursor-pointer shadow-[0_4px_24px_-4px_rgba(25,28,29,0.04)]">
+<div class="flex justify-between items-start mb-3">
+<span class="text-[10px] font-bold text-primary px-2 py-1 bg-primary-fixed rounded-full">Introduction</span>
+<span class="material-symbols-outlined text-primary text-xl" style="font-variation-settings: 'FILL' 1;">bookmark</span>
+</div>
+<p class="text-on-surface leading-relaxed font-medium">"You do not rise to the level of your goals. You fall to the level of your systems."</p>
+<p class="text-on-surface-variant text-sm mt-2 line-clamp-2 opacity-70">The problem isn't you, the problem is your system. Bad habits repeat themselves again and again...</p>
+</div>
+</div>
+</section>
+<!-- Asymmetric Accent Element -->
+<div class="mt-16 p-8 bg-surface-container-low rounded-xl relative overflow-hidden">
+<div class="relative z-10">
+<h4 class="font-bold text-lg mb-2">Continue Reading</h4>
+<p class="text-sm text-on-surface-variant mb-4">You have 12 unfinished summaries waiting for you.</p>
+<button class="bg-primary text-on-primary px-6 py-2.5 rounded-full text-sm font-bold shadow-lg shadow-primary/20">Resume Library</button>
+</div>
+<span class="material-symbols-outlined absolute -right-4 -bottom-4 text-9xl text-on-surface/5 rotate-12" data-icon="auto_stories">auto_stories</span>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-6 pt-3 bg-slate-50/80 backdrop-blur-xl rounded-t-3xl shadow-[0_-4px_24px_-4px_rgba(25,28,29,0.06)] no-border">
+<!-- Library -->
+<a class="flex flex-col items-center justify-center text-slate-500 px-5 py-2 hover:opacity-80 transition-opacity" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="auto_stories">auto_stories</span>
+<span class="font-['Inter'] text-[11px] font-medium tracking-wide">Library</span>
+</a>
+<!-- Bookmarks (Active) -->
+<a class="flex flex-col items-center justify-center bg-cyan-100 text-cyan-950 rounded-2xl px-5 py-2 transition-all Active: scale-90 duration-200" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="bookmark" style="font-variation-settings: 'FILL' 1;">bookmark</span>
+<span class="font-['Inter'] text-[11px] font-bold tracking-wide">Bookmarks</span>
+</a>
+<!-- Settings -->
+<a class="flex flex-col items-center justify-center text-slate-500 px-5 py-2 hover:opacity-80 transition-opacity" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="settings">settings</span>
+<span class="font-['Inter'] text-[11px] font-medium tracking-wide">Settings</span>
+</a>
+</nav>
+<!-- FAB for adding new note/bookmark -->
+<button class="fixed bottom-28 right-6 w-14 h-14 bg-gradient-to-br from-[#004d64] to-[#006684] text-white flex items-center justify-center rounded-xl shadow-2xl z-40 active:scale-95 transition-transform" style="box-shadow: 0 24px 24px -4px rgba(25, 28, 29, 0.1);">
+<span class="material-symbols-outlined text-2xl">edit_note</span>
+</button>
+</body></html>

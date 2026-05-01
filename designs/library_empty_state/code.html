@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Library - The Curator</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-tint": "#016684",
+                        "error-container": "#ffdad6",
+                        "on-primary-container": "#a2e1ff",
+                        "secondary-container": "#cbe7f6",
+                        "primary-fixed": "#bee9ff",
+                        "on-tertiary-fixed-variant": "#6b3b00",
+                        "on-primary-fixed": "#001f2a",
+                        "primary-container": "#006684",
+                        "outline": "#70787e",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-high": "#e7e8e9",
+                        "on-error": "#ffffff",
+                        "tertiary-container": "#885116",
+                        "tertiary": "#6b3a00",
+                        "on-surface": "#191c1d",
+                        "on-secondary-fixed-variant": "#314a56",
+                        "on-error-container": "#93000a",
+                        "surface-container": "#edeeef",
+                        "on-secondary-container": "#4e6875",
+                        "surface": "#f8f9fa",
+                        "error": "#ba1a1a",
+                        "secondary": "#48626f",
+                        "surface-container-low": "#f3f4f5",
+                        "on-background": "#191c1d",
+                        "on-primary-fixed-variant": "#004d64",
+                        "outline-variant": "#bfc8cd",
+                        "secondary-fixed": "#cbe7f6",
+                        "surface-container-highest": "#e1e3e4",
+                        "surface-bright": "#f8f9fa",
+                        "primary-fixed-dim": "#87d0f2",
+                        "secondary-fixed-dim": "#afcbd9",
+                        "inverse-primary": "#87d0f2",
+                        "on-primary": "#ffffff",
+                        "surface-dim": "#d9dadb",
+                        "on-tertiary-container": "#ffcfa6",
+                        "background": "#f8f9fa",
+                        "inverse-surface": "#2e3132",
+                        "on-surface-variant": "#3f484d",
+                        "primary": "#004d64",
+                        "on-tertiary": "#ffffff",
+                        "inverse-on-surface": "#f0f1f2",
+                        "on-secondary": "#ffffff",
+                        "tertiary-fixed": "#ffdcc0",
+                        "on-secondary-fixed": "#021e29",
+                        "on-tertiary-fixed": "#2d1600",
+                        "tertiary-fixed-dim": "#ffb876",
+                        "surface-variant": "#e1e3e4"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-fill {
+            font-variation-settings: 'FILL' 1;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8f9fa;
+        }
+        .editorial-shadow {
+            box-shadow: 0 24px 48px -12px rgba(25, 28, 29, 0.08);
+        }
+        .fab-gradient {
+            background: linear-gradient(135deg, #004d64 0%, #006684 100%);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-slate-50/80 dark:bg-slate-950/80 backdrop-blur-xl">
+<div class="flex justify-between items-center px-6 h-16 w-full max-w-screen-xl mx-auto">
+<div class="flex items-center gap-4">
+<button class="p-2 text-cyan-900 dark:text-cyan-100 hover:bg-slate-200/50 rounded-full active:scale-95 duration-200">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<h1 class="font-['Manrope'] font-bold text-lg tracking-tight text-cyan-900 dark:text-cyan-100">Library</h1>
+</div>
+<button class="p-2 text-cyan-900 dark:text-cyan-100 hover:bg-slate-200/50 rounded-full active:scale-95 duration-200">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+</button>
+</div>
+</header>
+<main class="pt-24 px-6 max-w-screen-xl mx-auto">
+<!-- Empty State & Welcome -->
+<section class="mb-12">
+<div class="bg-surface-container-low rounded-xl p-8 md:p-12 text-center flex flex-col items-center">
+<div class="w-20 h-20 bg-primary-container/20 rounded-full flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-primary text-4xl" data-icon="auto_stories">auto_stories</span>
+</div>
+<h2 class="font-headline font-extrabold text-3xl md:text-4xl text-on-surface mb-4 leading-tight">Welcome to your Library.</h2>
+<p class="text-on-surface-variant max-w-md mx-auto leading-relaxed text-lg">
+                    This is your personal sanctuary for stories and knowledge. Start curating your collection today.
+                </p>
+</div>
+</section>
+<!-- Content Grid (Asymmetric Layout) -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+<!-- Featured Empty State / Placeholder -->
+<div class="md:col-span-8">
+<h3 class="font-headline font-bold text-sm uppercase tracking-widest text-on-surface-variant mb-6">Recently Added</h3>
+<!-- The Default Book Card -->
+<div class="group relative bg-surface-container-lowest rounded-xl p-6 editorial-shadow flex flex-col md:flex-row gap-8 items-center md:items-start transition-all hover:translate-y-[-4px]">
+<div class="w-48 h-64 flex-shrink-0 bg-primary-container overflow-hidden rounded-lg shadow-lg relative">
+<div class="absolute inset-0 bg-gradient-to-br from-primary/40 to-transparent z-10"></div>
+<img alt="Book Cover" class="w-full h-full object-cover grayscale mix-blend-overlay" data-alt="Minimalist editorial book cover design with clean typography and plenty of white space on a textured paper background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDd2fy9Al5CYfWW0zNcStkZ3Cvj3km4BbU_HWgWouuSkJjbCaDI_1lCYObdp8JdkcwzGLH9A_6wGuWqukP37gihcpdzoRvUBCFNkugzlBGLNI8dEEyU3IL1yRqjQlJewKgn7qV7yTG4Iv8r4dH_-uMk8SncJWxrJTpsUu_hQQmkbrp71Cin6kPHWebbXgIAr1e3XKF4a1nB4Jk2aS6ouUeue8_Ifi1CwLZ_A6ca15D_5xh1-zlnLMmTKSRjh6dUFkfMASINJkXQFSps"/>
+<div class="absolute inset-0 flex items-center justify-center p-4 z-20">
+<span class="font-headline font-extrabold text-white text-center text-xl leading-tight">Getting Started Guide</span>
+</div>
+</div>
+<div class="flex flex-col justify-center">
+<div class="inline-flex items-center px-3 py-1 bg-secondary-container text-on-secondary-container rounded-full text-xs font-semibold mb-4 w-fit">
+                            ESSENTIAL
+                        </div>
+<h4 class="font-headline font-bold text-2xl text-on-surface mb-2">Getting Started Guide</h4>
+<p class="text-on-surface-variant font-body leading-relaxed mb-6">
+                            Learn how to organize your digital bookshelves, sync across devices, and unlock the full potential of The Curator.
+                        </p>
+<div class="flex items-center gap-4">
+<button class="px-6 py-2 bg-primary text-on-primary rounded-full font-semibold text-sm active:scale-95 transition-transform">
+                                Open Book
+                            </button>
+<span class="text-xs text-on-surface-variant font-medium">5 MIN READ</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Side Stats/Sidebar (Editorial Minimalist) -->
+<div class="md:col-span-4 space-y-8">
+<div>
+<h3 class="font-headline font-bold text-sm uppercase tracking-widest text-on-surface-variant mb-6">Your Progress</h3>
+<div class="bg-surface-container-high rounded-xl p-6">
+<div class="flex items-end gap-2 mb-2">
+<span class="font-headline font-extrabold text-4xl text-primary">1</span>
+<span class="text-on-surface-variant font-medium pb-1">Book Collected</span>
+</div>
+<div class="w-full bg-outline-variant/30 h-1 rounded-full overflow-hidden">
+<div class="w-1/12 bg-primary h-full"></div>
+</div>
+<p class="text-xs text-on-surface-variant mt-4 font-medium italic">"Every great journey begins with a single page."</p>
+</div>
+</div>
+<div class="bg-cyan-50 dark:bg-cyan-900/10 rounded-xl p-6">
+<span class="material-symbols-outlined text-primary mb-4" data-icon="lightbulb">lightbulb</span>
+<h4 class="font-headline font-bold text-on-surface mb-2">Pro Tip</h4>
+<p class="text-sm text-on-surface-variant leading-relaxed">
+                        Tap the plus button below to upload your own EPUB or PDF files and start building your collection.
+                    </p>
+</div>
+</div>
+</div>
+</main>
+<!-- Floating Action Button -->
+<button class="fixed bottom-24 right-6 md:right-12 fab-gradient text-on-primary w-16 h-16 rounded-xl shadow-2xl flex items-center justify-center active:scale-90 duration-200 z-40">
+<span class="material-symbols-outlined text-3xl" data-icon="add">add</span>
+</button>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 pb-6 pt-3 bg-slate-50/90 dark:bg-slate-900/90 backdrop-blur-xl z-50 rounded-t-3xl shadow-[0_-4px_24px_-4px_rgba(25,28,29,0.06)]">
+<!-- Library (Active) -->
+<a class="flex flex-col items-center justify-center bg-cyan-100 dark:bg-cyan-900/40 text-cyan-950 dark:text-cyan-50 rounded-2xl px-5 py-2 active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined material-fill" data-icon="auto_stories">auto_stories</span>
+<span class="font-['Inter'] text-[11px] font-semibold tracking-wide uppercase mt-1">Library</span>
+</a>
+<!-- Bookmarks (Inactive) -->
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-5 py-2 hover:text-cyan-700 dark:hover:text-cyan-300 active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="bookmarks">bookmarks</span>
+<span class="font-['Inter'] text-[11px] font-semibold tracking-wide uppercase mt-1">Bookmarks</span>
+</a>
+<!-- Settings (Inactive) -->
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-5 py-2 hover:text-cyan-700 dark:hover:text-cyan-300 active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-['Inter'] text-[11px] font-semibold tracking-wide uppercase mt-1">Settings</span>
+</a>
+</nav>
+</body></html>

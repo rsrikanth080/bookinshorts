@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Add New Book - Lumen Narrative</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-tint": "#016684",
+                        "error-container": "#ffdad6",
+                        "on-primary-container": "#a2e1ff",
+                        "secondary-container": "#cbe7f6",
+                        "primary-fixed": "#bee9ff",
+                        "on-tertiary-fixed-variant": "#6b3b00",
+                        "on-primary-fixed": "#001f2a",
+                        "primary-container": "#006684",
+                        "outline": "#70787e",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-high": "#e7e8e9",
+                        "on-error": "#ffffff",
+                        "tertiary-container": "#885116",
+                        "tertiary": "#6b3a00",
+                        "on-surface": "#191c1d",
+                        "on-secondary-fixed-variant": "#314a56",
+                        "on-error-container": "#93000a",
+                        "surface-container": "#edeeef",
+                        "on-secondary-container": "#4e6875",
+                        "surface": "#f8f9fa",
+                        "error": "#ba1a1a",
+                        "secondary": "#48626f",
+                        "surface-container-low": "#f3f4f5",
+                        "on-background": "#191c1d",
+                        "on-primary-fixed-variant": "#004d64",
+                        "outline-variant": "#bfc8cd",
+                        "secondary-fixed": "#cbe7f6",
+                        "surface-container-highest": "#e1e3e4",
+                        "surface-bright": "#f8f9fa",
+                        "primary-fixed-dim": "#87d0f2",
+                        "secondary-fixed-dim": "#afcbd9",
+                        "inverse-primary": "#87d0f2",
+                        "on-primary": "#ffffff",
+                        "surface-dim": "#d9dadb",
+                        "on-tertiary-container": "#ffcfa6",
+                        "background": "#f8f9fa",
+                        "inverse-surface": "#2e3132",
+                        "on-surface-variant": "#3f484d",
+                        "primary": "#004d64",
+                        "on-tertiary": "#ffffff",
+                        "inverse-on-surface": "#f0f1f2",
+                        "on-secondary": "#ffffff",
+                        "tertiary-fixed": "#ffdcc0",
+                        "on-secondary-fixed": "#021e29",
+                        "on-tertiary-fixed": "#2d1600",
+                        "tertiary-fixed-dim": "#ffb876",
+                        "surface-variant": "#e1e3e4"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface font-body text-on-surface min-h-screen">
+<!-- Top App Bar (Modified for Task Focus) -->
+<header class="fixed top-0 w-full z-50 bg-slate-50/80 backdrop-blur-xl flex justify-between items-center px-6 h-16 max-w-screen-xl mx-auto left-0 right-0">
+<div class="flex items-center gap-4">
+<button class="p-2 hover:bg-slate-200/50 transition-colors rounded-full active:scale-95 duration-200">
+<span class="material-symbols-outlined text-cyan-900">close</span>
+</button>
+<h1 class="font-headline font-bold text-lg tracking-tight text-cyan-900">Add New Book</h1>
+</div>
+<div class="flex items-center">
+<button class="px-5 py-2 rounded-full bg-primary text-on-primary font-semibold text-sm active:scale-95 duration-200">
+                Upload
+            </button>
+</div>
+</header>
+<main class="pt-24 pb-12 px-6 max-w-4xl mx-auto">
+<!-- Hero Upload Area (Bento-style large card) -->
+<section class="mb-10">
+<div class="relative group">
+<div class="w-full aspect-[16/9] md:aspect-[21/9] bg-surface-container-lowest rounded-[2rem] flex flex-col items-center justify-center border-2 border-dashed border-outline-variant hover:border-primary transition-all duration-300 p-8 text-center overflow-hidden">
+<!-- Subtle Background Decoration -->
+<div class="absolute inset-0 opacity-[0.03] pointer-events-none">
+<img class="w-full h-full object-cover grayscale" data-alt="minimalist aesthetic background of an open book with clean pages and soft shadows" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDFLe-l8PnknJS7IGUrditT7XCdscXRkaMVWn-UV-iGIkWUxDB7OluIBRqXZjXXX-Fjwok_fRGxnb3Kv1lrwf85I-Ia8DZVJkDKMmxwWGU5RocxakXauJNTphko1AJSn7rVIm-CAtrIju0Nhnt1vkIf7e-cEgVH-LtnsBRtahgTlxrox2-PGgcLiQ9E-ekpF8MC0Bv1gXyMpjIp7PE2fTJJZW2HPERwMKiwZWN26ncGG5nUr_5hEM1HG-o2h9dmhrBdJmXJPnXSZASY"/>
+</div>
+<div class="relative z-10 flex flex-col items-center">
+<div class="w-20 h-20 bg-secondary-container rounded-3xl flex items-center justify-center mb-6 shadow-sm active:scale-90 duration-200 transition-transform cursor-pointer">
+<span class="material-symbols-outlined text-primary text-4xl" data-weight="fill" style="font-variation-settings: 'FILL' 1;">upload_file</span>
+</div>
+<h2 class="font-headline text-2xl font-extrabold text-on-surface mb-2">Drop your PDF here</h2>
+<p class="text-on-surface-variant max-w-xs mx-auto leading-relaxed">
+                            Select a digital manuscript or drag and drop to start your curation.
+                        </p>
+<button class="mt-8 px-8 py-3 bg-primary text-on-primary rounded-xl font-bold text-sm tracking-wide shadow-lg active:scale-95 duration-200">
+                            Browse Files
+                        </button>
+</div>
+</div>
+</div>
+</section>
+<!-- Navigation Clusters (Asymmetric Layout) -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+<!-- Left Column: Source Selection -->
+<div class="md:col-span-4 space-y-6">
+<h3 class="font-headline text-sm font-bold uppercase tracking-widest text-on-surface-variant px-2">Sources</h3>
+<nav class="space-y-2">
+<button class="w-full flex items-center gap-4 p-4 rounded-2xl bg-cyan-50 text-cyan-900 font-bold transition-all">
+<span class="material-symbols-outlined" data-weight="fill" style="font-variation-settings: 'FILL' 1;">smartphone</span>
+<span class="text-sm">Device Storage</span>
+</button>
+<button class="w-full flex items-center gap-4 p-4 rounded-2xl text-on-surface-variant hover:bg-surface-container-low transition-all">
+<span class="material-symbols-outlined">cloud</span>
+<span class="text-sm">Cloud Library</span>
+</button>
+<button class="w-full flex items-center gap-4 p-4 rounded-2xl text-on-surface-variant hover:bg-surface-container-low transition-all">
+<span class="material-symbols-outlined">link</span>
+<span class="text-sm">Import URL</span>
+</button>
+</nav>
+<div class="p-6 bg-surface-container-high rounded-3xl mt-8">
+<p class="text-xs font-bold text-on-surface-variant mb-4 uppercase tracking-tighter">Storage Usage</p>
+<div class="w-full h-1.5 bg-outline-variant/20 rounded-full overflow-hidden">
+<div class="h-full bg-primary w-2/3"></div>
+</div>
+<div class="flex justify-between mt-3">
+<span class="text-[10px] font-semibold text-on-surface-variant">2.4 GB used</span>
+<span class="text-[10px] font-semibold text-on-surface-variant">5 GB Total</span>
+</div>
+</div>
+</div>
+<!-- Right Column: Recent Files (Glassmorphism List) -->
+<div class="md:col-span-8">
+<div class="flex justify-between items-end mb-6 px-2">
+<div>
+<h3 class="font-headline text-sm font-bold uppercase tracking-widest text-on-surface-variant">Recent Files</h3>
+<p class="text-xs text-on-surface-variant/70 mt-1">Based on your activity today</p>
+</div>
+<button class="text-primary text-xs font-bold hover:underline">View All</button>
+</div>
+<div class="space-y-4">
+<!-- File Item 1 -->
+<div class="group flex items-center gap-4 p-4 bg-surface-container-lowest rounded-2xl transition-all hover:translate-x-1 duration-200">
+<div class="w-12 h-16 bg-surface-container rounded-lg flex-shrink-0 flex items-center justify-center border border-outline-variant/10">
+<span class="material-symbols-outlined text-on-surface-variant">picture_as_pdf</span>
+</div>
+<div class="flex-grow">
+<h4 class="text-sm font-bold text-on-surface">The_Republic_Plato.pdf</h4>
+<p class="text-[11px] text-on-surface-variant/60 font-medium">Modified 2h ago • 1.2 MB</p>
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-high text-on-surface-variant">
+<span class="material-symbols-outlined text-sm">add_circle</span>
+</button>
+</div>
+<!-- File Item 2 -->
+<div class="group flex items-center gap-4 p-4 bg-surface-container-lowest rounded-2xl transition-all hover:translate-x-1 duration-200">
+<div class="w-12 h-16 bg-surface-container rounded-lg flex-shrink-0 flex items-center justify-center border border-outline-variant/10">
+<span class="material-symbols-outlined text-on-surface-variant">picture_as_pdf</span>
+</div>
+<div class="flex-grow">
+<h4 class="text-sm font-bold text-on-surface">Meditations_Marcus_Aurelius.pdf</h4>
+<p class="text-[11px] text-on-surface-variant/60 font-medium">Modified 5h ago • 850 KB</p>
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-high text-on-surface-variant">
+<span class="material-symbols-outlined text-sm">add_circle</span>
+</button>
+</div>
+<!-- File Item 3 -->
+<div class="group flex items-center gap-4 p-4 bg-surface-container-lowest rounded-2xl transition-all hover:translate-x-1 duration-200">
+<div class="w-12 h-16 bg-surface-container rounded-lg flex-shrink-0 flex items-center justify-center border border-outline-variant/10">
+<span class="material-symbols-outlined text-on-surface-variant">description</span>
+</div>
+<div class="flex-grow">
+<h4 class="text-sm font-bold text-on-surface">Notes_on_Design_Systems.epub</h4>
+<p class="text-[11px] text-on-surface-variant/60 font-medium">Yesterday • 2.4 MB</p>
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-high text-on-surface-variant">
+<span class="material-symbols-outlined text-sm">add_circle</span>
+</button>
+</div>
+</div>
+<!-- Empty State Suggestion / Pro Tip -->
+<div class="mt-10 p-8 bg-gradient-to-br from-primary to-primary-container rounded-[2rem] text-on-primary flex items-center justify-between gap-6">
+<div class="max-w-[60%]">
+<h5 class="font-headline font-bold text-lg leading-tight mb-2">Curate with Meta-data</h5>
+<p class="text-on-primary-container text-xs leading-relaxed opacity-90">Our AI curator automatically tags your books with genre and reading time estimates during upload.</p>
+</div>
+<div class="w-20 h-20 bg-on-primary/10 backdrop-blur-md rounded-2xl flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-3xl">auto_awesome</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Suppress Navigation Shell as this is a focused task/modal view -->
+</body></html>

@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Settings - BookInShorts</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-bright": "#f8f9fa",
+                        "on-secondary": "#ffffff",
+                        "on-primary-container": "#a2e1ff",
+                        "on-error": "#ffffff",
+                        "error": "#ba1a1a",
+                        "surface-dim": "#d9dadb",
+                        "primary-fixed-dim": "#87d0f2",
+                        "on-tertiary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "secondary-fixed-dim": "#afcbd9",
+                        "background": "#f8f9fa",
+                        "on-primary": "#ffffff",
+                        "on-background": "#191c1d",
+                        "on-secondary-fixed": "#021e29",
+                        "inverse-on-surface": "#f0f1f2",
+                        "surface-tint": "#016684",
+                        "primary": "#004d64",
+                        "on-primary-fixed": "#001f2a",
+                        "on-surface-variant": "#3f484d",
+                        "surface-container-low": "#f3f4f5",
+                        "on-primary-fixed-variant": "#004d64",
+                        "secondary": "#48626f",
+                        "surface-container": "#edeeef",
+                        "surface-container-high": "#e7e8e9",
+                        "secondary-fixed": "#cbe7f6",
+                        "tertiary-fixed": "#ffdcc0",
+                        "inverse-surface": "#2e3132",
+                        "secondary-container": "#cbe7f6",
+                        "surface": "#f8f9fa",
+                        "on-tertiary-fixed": "#2d1600",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-container": "#ffcfa6",
+                        "on-tertiary-fixed-variant": "#6b3b00",
+                        "on-secondary-fixed-variant": "#314a56",
+                        "surface-variant": "#e1e3e4",
+                        "primary-fixed": "#bee9ff",
+                        "on-error-container": "#93000a",
+                        "inverse-primary": "#87d0f2",
+                        "tertiary": "#6b3a00",
+                        "tertiary-fixed-dim": "#ffb876",
+                        "on-secondary-container": "#4e6875",
+                        "primary-container": "#006684",
+                        "outline": "#70787e",
+                        "tertiary-container": "#885116",
+                        "surface-container-highest": "#e1e3e4",
+                        "on-surface": "#191c1d",
+                        "outline-variant": "#bfc8cd"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; -webkit-font-smoothing: antialiased; }
+        .font-headline { font-family: 'Manrope', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 flex items-center justify-between px-6 py-4 bg-slate-50/80 dark:bg-slate-950/80 backdrop-blur-xl no-border bg-slate-100 dark:bg-slate-900">
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-cyan-900 dark:text-cyan-100 p-2 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-colors rounded-full Active: scale-95 duration-200">arrow_back</button>
+<h1 class="font-headline font-bold text-lg text-cyan-900 dark:text-cyan-100">Settings</h1>
+</div>
+<div class="font-headline font-extrabold text-xl text-cyan-900 dark:text-cyan-50">BookInShorts</div>
+</header>
+<main class="max-w-2xl mx-auto px-6 pt-24 space-y-8">
+<!-- Profile Section - Asymmetric Layout -->
+<section class="flex flex-col md:flex-row items-start gap-6 py-4">
+<div class="relative group">
+<div class="w-24 h-24 rounded-xl overflow-hidden bg-surface-container-low shadow-sm">
+<img alt="Profile" class="w-full h-full object-cover" data-alt="clean minimalist vector avatar of a professional reader with glasses on a soft pastel blue background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCkUR_Us917g3q4Efxb8n7-p3H1fCdSAr-QJPKtQlSzoiTY9u1v6UDku9h0UsqHNZ4GqNuPNJjisR_vtQgUIIUSbuW3F6v-99iOzLNQrM9MbQGaj4hOe5J6IczHonH5964VAQOO0tgCTDvkFq4FAsF9FWWqeQtIumJNPqtx_20zXvVda0EasBPeRVsNwSvZ7mQQOBoWG6KN3IfqkAJ_uOIAQDPvyVUkFqoQGhbzTY9Cw4DHZh2W9rxVC8gQX8JZdmpVLY1wHhFPlU1F"/>
+</div>
+<div class="absolute -bottom-2 -right-2 bg-primary p-1.5 rounded-lg text-on-primary shadow-lg border-2 border-white">
+<span class="material-symbols-outlined text-sm">edit</span>
+</div>
+</div>
+<div class="space-y-1">
+<h2 class="font-headline text-2xl font-extrabold tracking-tight">Editorial Account</h2>
+<p class="text-on-surface-variant body-lg leading-relaxed">Personalize your reading experience and AI synthesis engine.</p>
+</div>
+</section>
+<!-- AI Configuration Card -->
+<div class="bg-surface-container-lowest rounded-xl p-8 space-y-8 shadow-[0_4px_20px_-4px_rgba(25,28,29,0.04)]">
+<div class="space-y-2">
+<div class="flex items-center gap-3 text-primary">
+<span class="material-symbols-outlined">psychology</span>
+<h3 class="font-headline font-bold text-lg">LLM Engine Settings</h3>
+</div>
+<p class="text-on-surface-variant text-sm">Choose the brain behind your book summaries and insights.</p>
+</div>
+<div class="grid grid-cols-1 gap-6">
+<!-- Dropdown -->
+<div class="space-y-2">
+<label class="font-headline font-bold text-sm ml-1 text-on-surface">LLM Provider</label>
+<div class="relative group">
+<select class="w-full bg-surface-container-high border-none rounded-xl px-4 py-3.5 appearance-none focus:ring-2 focus:ring-primary/20 text-on-surface font-medium cursor-pointer transition-all">
+<option value="openai">OpenAI (GPT-4o)</option>
+<option value="gemini">Google Gemini Pro</option>
+<option value="perplexity">Perplexity AI</option>
+<option value="ollama">Ollama (Local Engine)</option>
+</select>
+<div class="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-on-surface-variant">
+<span class="material-symbols-outlined">expand_more</span>
+</div>
+</div>
+</div>
+<!-- API Key Input -->
+<div class="space-y-2">
+<label class="font-headline font-bold text-sm ml-1 text-on-surface">API Key</label>
+<div class="relative">
+<input class="w-full bg-surface-container-high border-none rounded-xl px-4 py-3.5 focus:ring-2 focus:ring-primary/20 text-on-surface placeholder:text-outline/40" placeholder="••••••••••••••••••••••••••••" type="password" value="sk-proj-782390123890123890"/>
+<div class="absolute right-4 top-1/2 -translate-y-1/2 flex items-center gap-3">
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-xl">visibility</span>
+</button>
+</div>
+</div>
+<p class="text-[11px] text-on-surface-variant px-1">Your key is encrypted locally and never leaves your device.</p>
+</div>
+</div>
+<!-- Test Connection Button -->
+<div class="pt-4 border-t border-surface-container-low flex items-center justify-between">
+<div class="flex items-center gap-2 text-xs font-medium text-on-surface-variant">
+<div class="w-2 h-2 rounded-full bg-emerald-500"></div>
+                    Ready to connect
+                </div>
+<button class="bg-secondary-container text-on-secondary-container px-6 py-2.5 rounded-full font-headline font-bold text-sm hover:opacity-80 transition-opacity Active: scale-90 duration-200 flex items-center gap-2">
+<span class="material-symbols-outlined text-lg">bolt</span>
+                    Test Connection
+                </button>
+</div>
+</div>
+<!-- Preferences Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="bg-surface-container-low rounded-xl p-5 flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="bg-surface-container-lowest p-2.5 rounded-lg shadow-sm">
+<span class="material-symbols-outlined text-primary">dark_mode</span>
+</div>
+<div>
+<p class="font-headline font-bold text-sm">Theme</p>
+<p class="text-xs text-on-surface-variant">System default</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline-variant">chevron_right</span>
+</div>
+<div class="bg-surface-container-low rounded-xl p-5 flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="bg-surface-container-lowest p-2.5 rounded-lg shadow-sm">
+<span class="material-symbols-outlined text-primary">translate</span>
+</div>
+<div>
+<p class="font-headline font-bold text-sm">Language</p>
+<p class="text-xs text-on-surface-variant">English (US)</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline-variant">chevron_right</span>
+</div>
+</div>
+<!-- Danger Zone -->
+<div class="pt-6">
+<button class="w-full py-4 text-error font-headline font-bold text-sm hover:bg-error-container/20 transition-colors rounded-xl flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">logout</span>
+                Sign Out from BookInShorts
+            </button>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-6 pt-3 bg-slate-50/80 dark:bg-slate-950/80 backdrop-blur-xl docked full-width bottom-0 rounded-t-3xl no-border tonal-layering shadow-[0_-4px_24px_-4px_rgba(25,28,29,0.06)]">
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-5 py-2 hover:opacity-80 transition-opacity Active: scale-90 duration-200" href="#">
+<span class="material-symbols-outlined mb-1">auto_stories</span>
+<span class="font-['Inter'] text-[11px] font-medium tracking-wide">Library</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-5 py-2 hover:opacity-80 transition-opacity Active: scale-90 duration-200" href="#">
+<span class="material-symbols-outlined mb-1">bookmark</span>
+<span class="font-['Inter'] text-[11px] font-medium tracking-wide">Bookmarks</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-cyan-100 dark:bg-cyan-900/40 text-cyan-950 dark:text-cyan-50 rounded-2xl px-5 py-2 hover:opacity-80 transition-opacity Active: scale-90 duration-200" href="#">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 1;">settings</span>
+<span class="font-['Inter'] text-[11px] font-medium tracking-wide">Settings</span>
+</a>
+</nav>
+</body></html>

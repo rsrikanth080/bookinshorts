@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>BookInShorts - Onboarding</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary": "#6b3a00",
+                    "on-error-container": "#93000a",
+                    "on-surface": "#191c1d",
+                    "on-tertiary": "#ffffff",
+                    "inverse-primary": "#87d0f2",
+                    "surface-bright": "#f8f9fa",
+                    "on-primary-fixed": "#001f2a",
+                    "on-primary-fixed-variant": "#004d64",
+                    "primary-fixed": "#bee9ff",
+                    "on-secondary-fixed-variant": "#314a56",
+                    "secondary-fixed": "#cbe7f6",
+                    "surface-container-low": "#f3f4f5",
+                    "on-primary": "#ffffff",
+                    "primary": "#004d64",
+                    "surface-container-lowest": "#ffffff",
+                    "outline-variant": "#bfc8cd",
+                    "surface-tint": "#016684",
+                    "on-tertiary-fixed-variant": "#6b3b00",
+                    "on-secondary-container": "#4e6875",
+                    "inverse-surface": "#2e3132",
+                    "tertiary-fixed": "#ffdcc0",
+                    "error-container": "#ffdad6",
+                    "error": "#ba1a1a",
+                    "on-secondary": "#ffffff",
+                    "inverse-on-surface": "#f0f1f2",
+                    "on-tertiary-container": "#ffcfa6",
+                    "surface": "#f8f9fa",
+                    "background": "#f8f9fa",
+                    "on-tertiary-fixed": "#2d1600",
+                    "on-background": "#191c1d",
+                    "primary-container": "#006684",
+                    "on-surface-variant": "#3f484d",
+                    "tertiary-fixed-dim": "#ffb876",
+                    "secondary-fixed-dim": "#afcbd9",
+                    "outline": "#70787e",
+                    "on-error": "#ffffff",
+                    "surface-variant": "#e1e3e4",
+                    "on-primary-container": "#a2e1ff",
+                    "tertiary-container": "#885116",
+                    "surface-container": "#edeeef",
+                    "surface-container-highest": "#e1e3e4",
+                    "surface-container-high": "#e7e8e9",
+                    "on-secondary-fixed": "#021e29",
+                    "surface-dim": "#d9dadb",
+                    "secondary": "#48626f",
+                    "secondary-container": "#cbe7f6",
+                    "primary-fixed-dim": "#87d0f2"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "1.5rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Manrope"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .squircle {
+            border-radius: 3rem;
+        }
+        .phone-mockup {
+            box-shadow: 0 40px 100px -20px rgba(0, 77, 100, 0.15);
+        }
+        .active-dot {
+            width: 24px;
+        }
+        .primary-gradient {
+            background: linear-gradient(135deg, #004d64 0%, #006684 100%);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body selection:bg-secondary-container">
+<main class="min-h-screen flex flex-col items-center justify-center px-6 py-12 max-w-md mx-auto relative overflow-hidden">
+<!-- Abstract Background Elements -->
+<div class="absolute -top-24 -right-24 w-64 h-64 bg-secondary-container/30 rounded-full blur-3xl"></div>
+<div class="absolute -bottom-24 -left-24 w-64 h-64 bg-primary-container/10 rounded-full blur-3xl"></div>
+<!-- Illustration Section -->
+<div class="w-full flex-1 flex flex-col items-center justify-center mb-12">
+<div class="relative w-64 h-[440px] bg-surface-container-high rounded-[3rem] p-3 phone-mockup border-[6px] border-surface-container-highest">
+<!-- Phone Inner Screen -->
+<div class="w-full h-full bg-surface-container-low rounded-[2.2rem] overflow-hidden relative flex flex-col">
+<!-- Inner App Header -->
+<div class="h-12 flex items-center justify-between px-5 pt-2">
+<span class="material-symbols-outlined text-primary text-sm">menu</span>
+<div class="w-16 h-1.5 bg-outline-variant/30 rounded-full"></div>
+<span class="material-symbols-outlined text-primary text-sm">person</span>
+</div>
+<!-- Vertically Swipeable Card Animation Visual -->
+<div class="flex-1 px-4 py-2 flex flex-col gap-4">
+<!-- Top Card (Exiting) -->
+<div class="w-full h-32 bg-surface-container-lowest rounded-xl shadow-sm -translate-y-24 opacity-40"></div>
+<!-- Main Card -->
+<div class="w-full h-64 bg-surface-container-lowest rounded-xl shadow-md border-t border-outline-variant/5 p-4 flex flex-col gap-3 relative z-10">
+<div class="w-full aspect-[4/3] bg-surface-container-high rounded-lg overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Minimalist book cover featuring a single architectural curve against a soft blue sky with elegant serif typography" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBPRfqwoyDtm9VA0UfonLxq6xmKFuKP5DFsWy1Dw3ZEMBOBGc5tXj-dW9D8ZD9_ig-9yy05-f48QLRhc9UAfcyS3ZJ7ThoXjBwDVHL0Ka3rfpGOSWUOs5nPyepwFccTCF4Y8MxIwNcDDbVHlgalEpvFWKDnYFyepKIlon_oKlMvsAYXEr7cSGUOzFe7fZIh-yEdsbiQrN0T8DqY93KRSENB6exuTcbRXKULaAo3Cp9buiqgNlE1I665JKqPDyiGTzzokUe0qRHLlDXm"/>
+</div>
+<div class="space-y-1.5">
+<div class="h-3 w-3/4 bg-on-surface rounded-full"></div>
+<div class="h-2 w-1/2 bg-on-surface-variant/40 rounded-full"></div>
+</div>
+<!-- Swiping Hand Indicator Icon (Visual only) -->
+<div class="absolute -bottom-2 left-1/2 -translate-x-1/2 flex flex-col items-center">
+<span class="material-symbols-outlined text-primary animate-bounce">keyboard_double_arrow_up</span>
+</div>
+</div>
+<!-- Bottom Card (Entering) -->
+<div class="w-full h-32 bg-surface-container-lowest rounded-xl shadow-sm translate-y-4">
+<div class="p-4 flex gap-3">
+<div class="w-12 h-16 bg-surface-container-high rounded-md"></div>
+<div class="flex-1 space-y-2 py-2">
+<div class="h-2 w-full bg-outline-variant/40 rounded-full"></div>
+<div class="h-2 w-2/3 bg-outline-variant/20 rounded-full"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Phone Notch -->
+<div class="absolute top-0 left-1/2 -translate-x-1/2 w-24 h-6 bg-surface-container-highest rounded-b-2xl"></div>
+</div>
+</div>
+<!-- Content Section -->
+<div class="w-full space-y-4 text-center mb-12">
+<h1 class="text-3xl font-headline font-extrabold text-on-surface tracking-tight leading-tight">
+                Read in Shorts
+            </h1>
+<p class="text-on-surface-variant leading-relaxed px-2">
+                Swipe through AI-generated summaries of your books, designed like a feed for quick consumption.
+            </p>
+</div>
+<!-- Footer / Controls Section -->
+<div class="w-full mt-auto flex flex-col items-center gap-8">
+<!-- Progress Dots -->
+<div class="flex gap-2.5 items-center">
+<div class="h-2 w-2 rounded-full bg-outline-variant"></div>
+<div class="h-2 active-dot rounded-full bg-primary transition-all duration-300"></div>
+<div class="h-2 w-2 rounded-full bg-outline-variant"></div>
+</div>
+<!-- Action Button -->
+<button class="w-full h-16 primary-gradient text-on-primary font-headline font-bold rounded-xl shadow-lg flex items-center justify-center gap-2 active:scale-95 transition-transform">
+                Next
+                <span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</button>
+<!-- Secondary Action -->
+<button class="text-on-surface-variant font-label text-sm hover:text-primary transition-colors">
+                Skip
+            </button>
+</div>
+</main>
+<!-- Invisible separation element to respect Design System's No-Line rule -->
+<div class="h-1 w-full bg-surface-container-low fixed bottom-0"></div>
+</body></html>

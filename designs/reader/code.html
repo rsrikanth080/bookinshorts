@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>BookInShorts - Reader</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-bright": "#f8f9fa",
+                    "on-secondary": "#ffffff",
+                    "on-primary-container": "#a2e1ff",
+                    "on-error": "#ffffff",
+                    "error": "#ba1a1a",
+                    "surface-dim": "#d9dadb",
+                    "primary-fixed-dim": "#87d0f2",
+                    "on-tertiary": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "secondary-fixed-dim": "#afcbd9",
+                    "background": "#f8f9fa",
+                    "on-primary": "#ffffff",
+                    "on-background": "#191c1d",
+                    "on-secondary-fixed": "#021e29",
+                    "inverse-on-surface": "#f0f1f2",
+                    "surface-tint": "#016684",
+                    "primary": "#004d64",
+                    "on-primary-fixed": "#001f2a",
+                    "on-surface-variant": "#3f484d",
+                    "surface-container-low": "#f3f4f5",
+                    "on-primary-fixed-variant": "#004d64",
+                    "secondary": "#48626f",
+                    "surface-container": "#edeeef",
+                    "surface-container-high": "#e7e8e9",
+                    "secondary-fixed": "#cbe7f6",
+                    "tertiary-fixed": "#ffdcc0",
+                    "inverse-surface": "#2e3132",
+                    "secondary-container": "#cbe7f6",
+                    "surface": "#f8f9fa",
+                    "on-tertiary-fixed": "#2d1600",
+                    "surface-container-lowest": "#ffffff",
+                    "on-tertiary-container": "#ffcfa6",
+                    "on-tertiary-fixed-variant": "#6b3b00",
+                    "on-secondary-fixed-variant": "#314a56",
+                    "surface-variant": "#e1e3e4",
+                    "primary-fixed": "#bee9ff",
+                    "on-error-container": "#93000a",
+                    "inverse-primary": "#87d0f2",
+                    "tertiary": "#6b3a00",
+                    "tertiary-fixed-dim": "#ffb876",
+                    "on-secondary-container": "#4e6875",
+                    "primary-container": "#006684",
+                    "outline": "#70787e",
+                    "tertiary-container": "#885116",
+                    "surface-container-highest": "#e1e3e4",
+                    "on-surface": "#191c1d",
+                    "outline-variant": "#bfc8cd"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Manrope"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        /* Vertical Snap Scroll for TikTok feel */
+        .snap-container {
+            scroll-snap-type: y mandatory;
+            overflow-y: scroll;
+            height: 100vh;
+        }
+        .snap-item {
+            scroll-snap-align: start;
+            height: 100vh;
+        }
+        ::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-surface font-body text-on-surface">
+<!-- Top AppBar (from JSON) -->
+<header class="fixed top-0 w-full z-50 flex items-center justify-between px-6 py-4 bg-slate-50/80 dark:bg-slate-950/80 backdrop-blur-xl no-border bg-slate-100 dark:bg-slate-900 h-16">
+<div class="flex items-center gap-4">
+<button class="hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-colors Active: scale-95 duration-200 p-2 rounded-full">
+<span class="material-symbols-outlined text-cyan-900 dark:text-cyan-100" data-icon="arrow_back">arrow_back</span>
+</button>
+<h1 class="font-['Manrope'] font-extrabold text-xl text-cyan-900 dark:text-cyan-50">BookInShorts</h1>
+</div>
+<div class="flex items-center gap-4">
+<button class="hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-colors Active: scale-95 duration-200 p-2 rounded-full">
+<span class="material-symbols-outlined text-cyan-900 dark:text-cyan-100" data-icon="bookmark">bookmark</span>
+</button>
+</div>
+</header>
+<!-- Main Reader Feed -->
+<main class="snap-container">
+<!-- Card 1 -->
+<section class="snap-item relative flex flex-col pt-20 pb-32 px-6">
+<div class="flex-1 flex flex-col justify-center max-w-2xl mx-auto w-full">
+<!-- Book Art Segment -->
+<div class="w-full rounded-xl overflow-hidden mb-12 shadow-sm">
+<img alt="Book Cover Art" class="w-full h-full object-cover h-64" data-alt="Modern minimalist book cover with abstract circular patterns in deep blue and gold on a textured paper background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDpQDuScYw_Ogxzgtr3QROkc-8K2YiIaUsg-O2Vd5KlyoJvDQflM0UUPBYlcTD3vrFEiLe9Ei29BTgIbMq7onXt7A8bZVECzaW0N5VBvCA6Nz734CMHn6K1MEprbAvaf_wdfOX0zN1j2p02lVxFN3Dx3N4davwPppCKbqjTSiM2yvXACwCwn4cV1SBJzsmBbuq7f_VykqTRBu28-NmYLUQWETl4-2MeXreDexMBkUxb9wWZ8DYdJ-USrFn18nMNFLnPUAdHl87o8JxP"/>
+</div>
+<!-- Progress Indicator (Subtle) -->
+<div class="flex gap-1 mb-8">
+<div class="h-1 flex-1 bg-primary rounded-full"></div>
+<div class="h-1 flex-1 bg-surface-container-high rounded-full"></div>
+<div class="h-1 flex-1 bg-surface-container-high rounded-full"></div>
+<div class="h-1 flex-1 bg-surface-container-high rounded-full"></div>
+</div>
+<div class="">
+<span class="text-primary font-headline font-bold tracking-widest text-xs uppercase">Chapter 1: The Foundation</span>
+<h2 class="font-headline font-extrabold leading-tight text-on-surface text-3xl">The Paradox of Choice in Modern Design</h2>
+<p class="leading-relaxed text-on-surface-variant font-body">
+                        In an era of infinite possibilities, the most successful curators are those who understand the power of elimination. Design isn't just what you add; it's the intentionality behind everything you leave out to let the core message breathe.
+                    </p>
+</div>
+</div>
+<!-- Contextual Metadata -->
+<div class="mt-8 flex justify-between items-center max-w-2xl mx-auto w-full pb-10">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container">
+<span class="material-symbols-outlined text-[20px]" data-icon="person">person</span>
+</div>
+<div>
+<p class="text-sm font-semibold">Julian V. Aris</p>
+<p class="text-xs text-on-surface-variant">4 min remaining</p>
+</div>
+</div>
+<button class="flex items-center gap-2 bg-primary text-on-primary px-5 py-2.5 rounded-full font-label text-sm shadow-lg shadow-primary/20 hover:scale-105 active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[18px]" data-icon="headphones">headphones</span>
+                    Listen
+                </button>
+</div>
+</section>
+<!-- Card 2 -->
+<section class="snap-item relative flex flex-col pt-20 pb-32 px-6 bg-surface-container-low">
+<div class="flex-1 flex flex-col justify-center max-w-2xl mx-auto w-full">
+<!-- Content focused without image for asymmetry -->
+<div class="flex gap-1 mb-8">
+<div class="h-1 flex-1 bg-primary rounded-full"></div>
+<div class="h-1 flex-1 bg-primary rounded-full"></div>
+<div class="h-1 flex-1 bg-surface-container-high rounded-full"></div>
+<div class="h-1 flex-1 bg-surface-container-high rounded-full"></div>
+</div>
+<div class="">
+<span class="text-primary font-headline font-bold tracking-widest text-xs uppercase">Chapter 2: Radical Simplicity</span>
+<h2 class="font-headline font-extrabold leading-tight text-on-surface text-3xl">Why Less is the New Luxury</h2>
+<p class="leading-relaxed text-on-surface-variant font-body">
+                        Luxury is no longer defined by excess but by the quiet confidence of whitespace. When we strip away the noise, we invite focus. This principle applies to our interfaces, our living rooms, and our mental models of the world.
+                    </p>
+<!-- Insight Card -->
+<div class="mt-8 p-6 bg-surface-container-lowest rounded-xl border-l-4 border-primary">
+<p class="italic text-on-surface-variant font-body leading-relaxed">
+                            "The ability to simplify means to eliminate the unnecessary so that the necessary may speak." — Hans Hofmann
+                        </p>
+</div>
+</div>
+</div>
+</section>
+<!-- Card 3 -->
+<section class="snap-item relative flex flex-col pt-20 pb-32 px-6">
+<div class="flex-1 flex flex-col justify-center max-w-2xl mx-auto w-full">
+<div class="w-full rounded-xl overflow-hidden mb-12 shadow-sm">
+<img alt="Aesthetic interior" class="w-full h-full object-cover h-64" data-alt="Interior shot of a minimalist home library with a single designer chair, a slender lamp, and a wall of books in soft natural morning light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB1eqWuehws08AK1KWlfFNrG2scdFuBg4BkPsyfglO2t1FfAOsjpLTTKFgajvknJyPRrILVqJx8BHyE2AOh1qV21zfa4MLOUNu7So06Dsxbkx4lm5VwN8ClgV1ZsiaQOS41-RCBbCNBwFF5EKkZoziZN0Kat_9moBRsmijaD82-fqRj8GYpKTGFH7bx4vi1BDglwl1DQ-u-bpfn12OC9nEr6RAAocPvjNSPicE545FpHNGMhSII7oLSnEU99arXEKg_1BuWxlh7qppt"/>
+</div>
+<div class="flex gap-1 mb-8">
+<div class="h-1 flex-1 bg-primary rounded-full"></div>
+<div class="h-1 flex-1 bg-primary rounded-full"></div>
+<div class="h-1 flex-1 bg-primary rounded-full"></div>
+<div class="h-1 flex-1 bg-surface-container-high rounded-full"></div>
+</div>
+<div class="">
+<span class="text-primary font-headline font-bold tracking-widest text-xs uppercase">Chapter 3: Cognitive Load</span>
+<h2 class="font-headline font-extrabold leading-tight text-on-surface text-3xl">The Science of Visual Breathing</h2>
+<p class="leading-relaxed text-on-surface-variant font-body">
+                        Our brains process information more efficiently when surrounded by structural calm. By adhering to the "No-Line" rule, we rely on tonal depth rather than hard borders, reducing the ocular strain of navigating complex information sets.
+                    </p>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation (from JSON) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-6 pt-3 bg-slate-50/80 dark:bg-slate-950/80 backdrop-blur-xl rounded-t-3xl shadow-[0_-4px_24px_-4px_rgba(25,28,29,0.06)] tonal-layering">
+<button class="flex flex-col items-center justify-center bg-cyan-100 dark:bg-cyan-900/40 text-cyan-950 dark:text-cyan-50 rounded-2xl px-5 py-2 Active: scale-90 duration-200">
+<span class="material-symbols-outlined" data-icon="auto_stories" style="font-variation-settings: 'FILL' 1;">auto_stories</span>
+<span class="font-['Inter'] text-[11px] font-medium tracking-wide">Library</span>
+</button>
+<button class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-5 py-2 hover:opacity-80 transition-opacity Active: scale-90 duration-200">
+<span class="material-symbols-outlined" data-icon="bookmark">bookmark</span>
+<span class="font-['Inter'] text-[11px] font-medium tracking-wide">Bookmarks</span>
+</button>
+<button class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-5 py-2 hover:opacity-80 transition-opacity Active: scale-90 duration-200">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-['Inter'] text-[11px] font-medium tracking-wide">Settings</span>
+</button>
+</nav>
+</body></html>

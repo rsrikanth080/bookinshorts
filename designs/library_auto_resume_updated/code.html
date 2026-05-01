@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-bright": "#f8f9fa",
+                    "on-secondary": "#ffffff",
+                    "on-primary-container": "#a2e1ff",
+                    "on-error": "#ffffff",
+                    "error": "#ba1a1a",
+                    "surface-dim": "#d9dadb",
+                    "primary-fixed-dim": "#87d0f2",
+                    "on-tertiary": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "secondary-fixed-dim": "#afcbd9",
+                    "background": "#f8f9fa",
+                    "on-primary": "#ffffff",
+                    "on-background": "#191c1d",
+                    "on-secondary-fixed": "#021e29",
+                    "inverse-on-surface": "#f0f1f2",
+                    "surface-tint": "#016684",
+                    "primary": "#004d64",
+                    "on-primary-fixed": "#001f2a",
+                    "on-surface-variant": "#3f484d",
+                    "surface-container-low": "#f3f4f5",
+                    "on-primary-fixed-variant": "#004d64",
+                    "secondary": "#48626f",
+                    "surface-container": "#edeeef",
+                    "surface-container-high": "#e7e8e9",
+                    "secondary-fixed": "#cbe7f6",
+                    "tertiary-fixed": "#ffdcc0",
+                    "inverse-surface": "#2e3132",
+                    "secondary-container": "#cbe7f6",
+                    "surface": "#f8f9fa",
+                    "on-tertiary-fixed": "#2d1600",
+                    "surface-container-lowest": "#ffffff",
+                    "on-tertiary-container": "#ffcfa6",
+                    "on-tertiary-fixed-variant": "#6b3b00",
+                    "on-secondary-fixed-variant": "#314a56",
+                    "surface-variant": "#e1e3e4",
+                    "primary-fixed": "#bee9ff",
+                    "on-error-container": "#93000a",
+                    "inverse-primary": "#87d0f2",
+                    "tertiary": "#6b3a00",
+                    "tertiary-fixed-dim": "#ffb876",
+                    "on-secondary-container": "#4e6875",
+                    "primary-container": "#006684",
+                    "outline": "#70787e",
+                    "tertiary-container": "#885116",
+                    "surface-container-highest": "#e1e3e4",
+                    "on-surface": "#191c1d",
+                    "outline-variant": "#bfc8cd"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "1.5rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Manrope"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .filled-icon {
+            font-variation-settings: 'FILL' 1;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8f9fa;
+        }
+        .header-font {
+            font-family: 'Manrope', sans-serif;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 flex items-center justify-between px-6 py-4 bg-slate-50/80 backdrop-blur-xl">
+<div class="flex items-center gap-4">
+<h1 class="font-['Manrope'] font-extrabold text-xl text-cyan-900">BookInShorts</h1>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 rounded-full hover:bg-slate-200/50 transition-colors">
+<span class="material-symbols-outlined text-cyan-900">search</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center overflow-hidden">
+<img alt="User" data-alt="close-up portrait of a professional woman in a bright studio with soft lighting and neutral background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCALcdUA0mk5L4UBytJ1gjew0wUzKGQWFUZ_7wDvTa5ABexSIq-uge44Z9kVl44xegWurUO57jSzdt9Nh7N3Ny1b7PCSGaFGv83rqsD1xQNAee7LvycHeyZlz3k6DXP4GNyhMYPm26dBQkusLmHoEmm4bEeaaFbRmNsV0Y-CZ3ES82NUS1AwZgtOG3Hzji-8-TLpLTGpzNI3D_66lB3pHyGh7Q2psbu8ITLIldSbb4aZf57ykaiYDs8qbGP3eW2JGo4UFR7t0UzHGK9"/>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="pt-24 px-6 max-w-5xl mx-auto">
+<!-- Editorial Section -->
+<section class="mb-10">
+<h2 class="header-font font-extrabold text-3xl mb-2 tracking-tight text-on-surface">Continue Reading</h2>
+<div class="relative group">
+<div class="bg-surface-container-lowest rounded-xl p-6 flex flex-col md:flex-row gap-6 items-center shadow-[0_4px_24px_-4px_rgba(25,28,29,0.06)]">
+<div class="w-32 h-48 rounded-lg overflow-hidden flex-shrink-0 shadow-lg rotate-[-2deg] group-hover:rotate-0 transition-transform duration-300">
+<img class="w-full h-full object-cover" data-alt="minimalist book cover with bold typography titled Sapiens on a clean textured paper background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBSvFgX27Vu_kXpfmM8U00AjTQ4Yxv0dIuxs5m6IKwJsElVg5OO0zBf0dnjozX9Cn9ewruLGeZRsfiR5Ruu0Er2jlVMMPA4Fgb6lq07s3y9GUHEALpw_iF6upsyKU_xyDquCWjWH7-CS1P4AHkgkn7Z-q03JSq-UhBIDuXv_67Zj1B0m7lIi_xcrXTy7GcDZjhVZW4SwxSq3aPnlXqGAS7Z7ZYwSmfkcv7ewn-dJkab222iTDPxG_lAXu1yJY-UNTezD8PAxD7uRbfK"/>
+</div>
+<div class="flex-1 text-center md:text-left">
+<span class="text-xs font-bold uppercase tracking-widest text-primary mb-2 block">45% Completed</span>
+<div class="flex items-center gap-1.5 text-[10px] font-medium text-on-surface-variant mb-1 opacity-80">
+<span class="material-symbols-outlined text-[14px] leading-none">sync</span>
+<span>Resuming from your last session...</span>
+</div><h3 class="header-font font-bold text-2xl mb-2">Sapiens: A Brief History</h3>
+<p class="text-on-surface-variant leading-relaxed mb-4 line-clamp-2">Exploring how biology and history have defined us and enhanced our understanding of what it means to be human.</p>
+<button class="bg-primary text-on-primary px-6 py-2.5 rounded-full font-semibold text-sm hover:opacity-90 transition-opacity">Resume From Page 142</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Library Grid -->
+<section>
+<div class="flex items-center justify-between mb-6">
+<h2 class="header-font font-bold text-xl text-on-surface">Your Library</h2>
+<button class="text-primary font-semibold text-sm flex items-center gap-1">
+                    Sort by Recent <span class="material-symbols-outlined text-sm">expand_more</span>
+</button>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+<!-- Book Card 1 -->
+<div class="flex flex-col gap-3 group">
+<div class="aspect-[3/4] bg-surface-container-low rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 transform group-hover:-translate-y-1">
+<img class="w-full h-full object-cover" data-alt="modern book cover design with abstract geometric shapes in shades of blue and gold metallic accents" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDBtszOU4PrKpZqDjtBnWSLrLeHLDoKk_68i1tkoiwN0L61L-AkgfRJ_2sPR5RMJk2qLJoIptx7Tsxwclxml1E3j1QDkW2q8REbW1KIBew9OBkEhikkYnmUrBsbUCdGVGdoj1xAzwnFe-OdKbCzwlBHzC3wpjsLVjqDP_GfEa5hB9NUAZrKzmlknmDUIt2rE09XXxmqfUKh9cG7SJdHydp28og8v0NkTzsntNxK80PeFk4vtj_8jgXoBhYqb8PuuCjgi7Ia8Lwyb42N"/>
+</div>
+<div>
+<h4 class="font-bold text-sm leading-tight text-on-surface">Thinking, Fast and Slow</h4>
+<p class="text-xs text-on-surface-variant mt-1">Daniel Kahneman</p>
+</div>
+</div>
+<!-- Book Card 2 -->
+<div class="flex flex-col gap-3 group">
+<div class="aspect-[3/4] bg-surface-container-low rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 transform group-hover:-translate-y-1">
+<img class="w-full h-full object-cover" data-alt="vintage leather book spine against a dark moody library background with soft golden dust particles" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAMJJclTJdjd-LyK1jiujBiFDPlE6ZwQogV54bJUO4Dkm7GqE0vpa3d-p3QyDAnUJ0mDsBWUS1UzXiUqfEvuxOqxk5Y5Ndxce4We9MFtnoPTz0-bi6WdRqxklEiYtBbfah8-t5ctaxcXgz47mmkeo9eK3E4NIhRssSalcaOPmlk5Ej46l7J-AVVMzUdsN0iGItJWV1CPCzP5qeBJCbkVd-vuyOfrEfxi2TigmA45wzsc68kk1aiu2x-pw-z3eOXMmFI1JmFf4rI8DHL"/>
+</div>
+<div>
+<h4 class="font-bold text-sm leading-tight text-on-surface">The Alchemist</h4>
+<p class="text-xs text-on-surface-variant mt-1">Paulo Coelho</p>
+</div>
+</div>
+<!-- Book Card 3 -->
+<div class="flex flex-col gap-3 group">
+<div class="aspect-[3/4] bg-surface-container-low rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 transform group-hover:-translate-y-1">
+<img class="w-full h-full object-cover" data-alt="bright yellow book cover with a simple illustration of a lightbulb in a minimalist hand-drawn style" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBJCUz5fgHjv9SYsr-q0vLpoqLoAx2oBvc4RIX21EsNVj1r4f5mjWXYdq4TlpAigL3-ZA6pDxHvTdKaubQintiW3jEcFxF3KoSuww-UFnTjGbc5ZTDHHeUxMqlW1buFSqtJApU6p95YKo6jWRFC0C04uMjROaaIQFQvqo40JpDXPcIaxuYsg_jlHRsKJHhbgFCWARVGhJgmUhAq1DUrzKyMRKmdNnODgQliYhkiiIJpLBUV0mdxyj_nrz-u6XGxO54fP3GfPgOVYT8k"/>
+</div>
+<div>
+<h4 class="font-bold text-sm leading-tight text-on-surface">Atomic Habits</h4>
+<p class="text-xs text-on-surface-variant mt-1">James Clear</p>
+</div>
+</div>
+<!-- Book Card 4 -->
+<div class="flex flex-col gap-3 group">
+<div class="aspect-[3/4] bg-surface-container-low rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 transform group-hover:-translate-y-1">
+<img class="w-full h-full object-cover" data-alt="elegant book cover featuring a dark green botanical illustration on a cream-colored textured paper background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB_n97fY6AYRd78-NRxEAprelm5kpVvqgg8PBP8lSUaY_SPhCZOMl1UOTIT3flmh4IQSGxcOvrdisG7p-6pJsSZTw-BfZjveM4tVxebl3vOyGGmgZRyCHi5NirUrgw97eFWB8xou4522ZfsEOmFDM5v1brxpgOUoPC9WgG3n3uPg8GBEU8oJDD654zd-mNW9X_uhEyXrC29edqa_TaYWPv3zo6E959cfx1bGMh5QZTC8riCBLHTZbCLWxdIVLH62CYbJIWYmHTm6G81"/>
+</div>
+<div>
+<h4 class="font-bold text-sm leading-tight text-on-surface">The Great Gatsby</h4>
+<p class="text-xs text-on-surface-variant mt-1">F. Scott Fitzgerald</p>
+</div>
+</div>
+<!-- Book Card 5 -->
+<div class="flex flex-col gap-3 group">
+<div class="aspect-[3/4] bg-surface-container-low rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 transform group-hover:-translate-y-1">
+<img class="w-full h-full object-cover" data-alt="artistic book cover with a surreal painting of a clock melting over a desert landscape in Dali style" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDzOJXFyxZH77pvII9kouB1zAjGZKc_hETafrPp4xA-UbsupGFqTv7KCQiUviIdsEPJ29SZ1TLItB_CENyNoJ7WBrPzjf24PdB08CNEJRxLkUA1Bp_F51fM2Y5IXTv-I14dsGbUBaJrtCDJXWGo8toGSYm4fdt91RGAKymD2pG3TgXGdxVKsgVcF-HpAv_YNzxjL1L1_F86N-vWnhSrq-6CSCLA5O2RbjuV1oDo80gsPRfDuHrvI8iI3PsGjTLNoqJszDlEx4wsXe0o"/>
+</div>
+<div>
+<h4 class="font-bold text-sm leading-tight text-on-surface">Deep Work</h4>
+<p class="text-xs text-on-surface-variant mt-1">Cal Newport</p>
+</div>
+</div>
+<!-- Empty State/Add Placeholder -->
+<div class="flex flex-col gap-3 group cursor-pointer">
+<div class="aspect-[3/4] border-2 border-dashed border-outline-variant rounded-xl flex flex-col items-center justify-center bg-surface-container hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-4xl text-outline-variant mb-2">add_circle</span>
+<span class="text-xs font-medium text-on-surface-variant">Upload PDF</span>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- FAB: Signature Texture Gradient Applied -->
+<button class="fixed bottom-28 right-6 w-16 h-16 rounded-xl flex items-center justify-center bg-gradient-to-br from-[#004d64] to-[#006684] text-white shadow-2xl active:scale-95 duration-200 z-40" style="box-shadow: 0 24px 24px -4px rgba(25,28,29,0.12);">
+<span class="material-symbols-outlined text-3xl">add</span>
+</button>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-6 pt-3 bg-slate-50/80 backdrop-blur-xl rounded-t-3xl shadow-[0_-4px_24px_-4px_rgba(25,28,29,0.06)]">
+<!-- Active Tab: Library -->
+<a class="flex flex-col items-center justify-center bg-cyan-100 dark:bg-cyan-900/40 text-cyan-950 dark:text-cyan-50 rounded-2xl px-5 py-2 active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined filled-icon" style="font-variation-settings: 'FILL' 1;">auto_stories</span>
+<span class="font-['Inter'] text-[11px] font-bold tracking-wide mt-1">Library</span>
+</a>
+<!-- Inactive Tab: Bookmarks -->
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-5 py-2 hover:opacity-80 transition-opacity active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined">bookmark</span>
+<span class="font-['Inter'] text-[11px] font-medium tracking-wide mt-1">Bookmarks</span>
+</a>
+<!-- Inactive Tab: Settings -->
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-5 py-2 hover:opacity-80 transition-opacity active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-['Inter'] text-[11px] font-medium tracking-wide mt-1">Settings</span>
+</a>
+</nav>
+</body></html>

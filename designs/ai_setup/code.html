@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary": "#6b3a00",
+                    "on-error-container": "#93000a",
+                    "on-surface": "#191c1d",
+                    "on-tertiary": "#ffffff",
+                    "inverse-primary": "#87d0f2",
+                    "surface-bright": "#f8f9fa",
+                    "on-primary-fixed": "#001f2a",
+                    "on-primary-fixed-variant": "#004d64",
+                    "primary-fixed": "#bee9ff",
+                    "on-secondary-fixed-variant": "#314a56",
+                    "secondary-fixed": "#cbe7f6",
+                    "surface-container-low": "#f3f4f5",
+                    "on-primary": "#ffffff",
+                    "primary": "#004d64",
+                    "surface-container-lowest": "#ffffff",
+                    "outline-variant": "#bfc8cd",
+                    "surface-tint": "#016684",
+                    "on-tertiary-fixed-variant": "#6b3b00",
+                    "on-secondary-container": "#4e6875",
+                    "inverse-surface": "#2e3132",
+                    "tertiary-fixed": "#ffdcc0",
+                    "error-container": "#ffdad6",
+                    "error": "#ba1a1a",
+                    "on-secondary": "#ffffff",
+                    "inverse-on-surface": "#f0f1f2",
+                    "on-tertiary-container": "#ffcfa6",
+                    "surface": "#f8f9fa",
+                    "background": "#f8f9fa",
+                    "on-tertiary-fixed": "#2d1600",
+                    "on-background": "#191c1d",
+                    "primary-container": "#006684",
+                    "on-surface-variant": "#3f484d",
+                    "tertiary-fixed-dim": "#ffb876",
+                    "secondary-fixed-dim": "#afcbd9",
+                    "outline": "#70787e",
+                    "on-error": "#ffffff",
+                    "surface-variant": "#e1e3e4",
+                    "on-primary-container": "#a2e1ff",
+                    "tertiary-container": "#885116",
+                    "surface-container": "#edeeef",
+                    "surface-container-highest": "#e1e3e4",
+                    "surface-container-high": "#e7e8e9",
+                    "on-secondary-fixed": "#021e29",
+                    "surface-dim": "#d9dadb",
+                    "secondary": "#48626f",
+                    "secondary-container": "#cbe7f6",
+                    "primary-fixed-dim": "#87d0f2"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "1.5rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Manrope"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .gradient-fab {
+            background: linear-gradient(135deg, #004d64 0%, #006684 100%);
+        }
+        .glass-panel {
+            background: rgba(248, 249, 250, 0.8);
+            backdrop-filter: blur(16px);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface font-body selection:bg-secondary-container min-h-screen flex flex-col items-center justify-center p-6">
+<!-- Onboarding Navigation Suppressed as per "Destination" Rule for Transactional Flow -->
+<main class="max-w-md w-full flex flex-col items-center text-center">
+<!-- Hero Visual: AI Providers Bento-style Glassmorphism -->
+<div class="w-full grid grid-cols-2 grid-rows-2 gap-4 mb-12">
+<!-- OpenAI -->
+<div class="bg-surface-container-lowest rounded-xl p-8 flex flex-col items-center justify-center shadow-[0_24px_48px_-12px_rgba(25,28,29,0.08)] transform -rotate-3">
+<div class="w-16 h-16 bg-on-surface rounded-full flex items-center justify-center mb-4">
+<span class="material-symbols-outlined text-surface text-4xl" data-icon="token">token</span>
+</div>
+<span class="font-headline font-bold text-sm tracking-tight">OpenAI</span>
+</div>
+<!-- Anthropic -->
+<div class="bg-surface-container-lowest rounded-xl p-8 flex flex-col items-center justify-center shadow-[0_24px_48px_-12px_rgba(25,28,29,0.08)] transform translate-y-4">
+<div class="w-16 h-16 bg-tertiary rounded-full flex items-center justify-center mb-4">
+<span class="material-symbols-outlined text-white text-4xl" data-icon="psychology">psychology</span>
+</div>
+<span class="font-headline font-bold text-sm tracking-tight">Anthropic</span>
+</div>
+<!-- Gemini -->
+<div class="col-span-2 bg-surface-container-lowest rounded-xl p-8 mt-2 flex flex-row items-center justify-between shadow-[0_24px_48px_-12px_rgba(25,28,29,0.08)] transform rotate-1">
+<div class="flex items-center gap-4">
+<div class="w-16 h-16 bg-primary-container rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-4xl" data-icon="auto_awesome" data-weight="fill">auto_awesome</span>
+</div>
+<div class="text-left">
+<span class="font-headline font-bold text-sm block tracking-tight">Google Gemini</span>
+<span class="text-xs text-on-surface-variant font-medium">Flash &amp; Pro Models</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-primary" data-icon="check_circle">check_circle</span>
+</div>
+</div>
+<!-- Content Area -->
+<div class="space-y-4 mb-12">
+<h1 class="font-headline text-4xl font-extrabold text-on-surface tracking-tighter leading-tight">
+                Power Your Insights
+            </h1>
+<p class="text-on-surface-variant text-lg leading-relaxed px-4">
+                BookInShorts uses your own AI keys to generate summaries. Connect your preferred provider to begin.
+            </p>
+</div>
+<!-- Action Area -->
+<div class="w-full space-y-4">
+<button class="w-full py-5 gradient-fab text-on-primary font-headline font-bold rounded-xl text-lg shadow-[0_24px_24px_-4px_rgba(0,77,100,0.12)] active:scale-95 transition-transform">
+                Connect AI
+            </button>
+<button class="w-full py-4 text-on-surface-variant font-headline font-bold rounded-xl text-md hover:bg-surface-container-low transition-colors active:scale-95 transition-transform">
+                Skip for Now
+            </button>
+</div>
+<!-- Progress Dots (3 of 3) -->
+<div class="flex items-center gap-3 mt-16">
+<div class="h-2 w-2 rounded-full bg-surface-variant"></div>
+<div class="h-2 w-2 rounded-full bg-surface-variant"></div>
+<div class="h-2 w-8 rounded-full bg-primary"></div>
+</div>
+</main>
+<!-- Decorative Elements (No-Line Rule applied via Tonal Depth) -->
+<div class="fixed -bottom-32 -left-32 w-64 h-64 rounded-full bg-primary-container/10 blur-[120px]"></div>
+<div class="fixed top-20 -right-20 w-80 h-80 rounded-full bg-secondary-container/20 blur-[100px]"></div>
+<!-- Hidden Image Data Anchors for AI Generation -->
+<div class="hidden">
+<img data-alt="close-up of sleek futuristic computer chip with glowing fiber optic neural network paths in deep blue and teal tones" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCBjHP9jxL9FgKNJSZvzJcnqaBTYy7LjURkOKTXNG5LmcFKdx7xjhUsOqUT3vSizXMH11udHSTxbnMo8ndzJ3f12jahzfxQij8mx0plFytXXYLk8lCkL8XRSynpyjVf72F4ODfO--6s2Ux0kwe_UikovUFLOIo0p2k63nn_BKuZhN7q6IOsIFmFCuD_RlRN2efaQt8uvv71Eb6K_Kozm0DT6gnr7xNDOxJD9s06P3euINBqO7mBCE64Lvykl62x0KWMdmTsZHnd-6_x"/>
+<img data-alt="minimalist aesthetic workspace with open book and soft morning sunlight casting long shadows on light grey surface" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAZnuGUnmaWz6AuHHG-Icy6qFhQwg5YkhwzJmB4qTH8LKe0yc2ezbKzMwbl4KHZgVVJ6mwR99OsX0Cvqjq7py2n8p_y4T8kt4894Haftv-koFfgJ_F3CVDLb5SxZ4xYeFDEiKkvFt_CuF6e5oEnbFJZQurxDLIi6Y8B8JxTQBjii7XJUNsYLz4qaVHM8sztZ7xYWD9Ks70lSymI3u05JNvAB_7ksK-4uMCPJsJ7NfGcc1LOXRRK6VTRH8jPVNZ1v9ptS5_NSFUh0FRv"/>
+</div>
+</body></html>
