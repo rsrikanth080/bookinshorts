@@ -107,13 +107,17 @@ export default function ReaderScreen() {
   }, []);
 
   // ── Voice narration ──
-  const { isPlaying, rate, stop: stopSpeech, toggle: toggleSpeech, changeRate } = useSpeech();
+  const { isPlaying, rate, stop: stopSpeech, toggle: toggleSpeech, restart: restartSpeech, changeRate } = useSpeech();
 
   // Stop narration whenever the user swipes to a different card
   useEffect(() => { stopSpeech(); }, [currentIndex]);
 
   const handleToggleSpeech = (chunk: Chunk) => {
     toggleSpeech(buildNarration(chunk.chapter_label, chunk.summary_title, chunk.summary_text, chunk.original_text));
+  };
+
+  const handleRestartSpeech = (chunk: Chunk) => {
+    restartSpeech(buildNarration(chunk.chapter_label, chunk.summary_title, chunk.summary_text, chunk.original_text));
   };
 
   const handleSkipNext = () => {
@@ -306,6 +310,7 @@ export default function ReaderScreen() {
               isCurrentCard={chunk.chunk_index === currentIndex}
               isSpeaking={isPlaying && chunk.chunk_index === currentIndex}
               onToggleSpeech={() => handleToggleSpeech(chunk)}
+              onRestartSpeech={() => handleRestartSpeech(chunk)}
               onSkipNext={handleSkipNext}
               speechRate={rate}
               onChangeRate={changeRate}

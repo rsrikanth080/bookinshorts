@@ -10,62 +10,131 @@ export const SPEECH_RATE_LABELS: Record<SpeechRate, string> = {
   2: '2×',
 };
 
+/**
+ * Split text into sentence-sized chunks so we can save position and resume
+ * from the same sentence after a pause (Android has no Speech.pause()).
+ */
+function splitSentences(text: string): string[] {
+  // Replace sentence-ending punctuation + whitespace with a newline separator
+  return text
+    .replace(/([.!?]+)\s+/g, '$1\n')
+    .split('\n')
+    .map((s) => s.trim())
+    .filter((s) => s.length > 0);
+}
+
 export function useSpeech() {
   const [isPlaying, setIsPlaying] = useState(false);
   const [rate, setRate] = useState<SpeechRate>(1);
-  // Store the last spoken text so we can restart with a new rate mid-play
-  const lastTextRef = useRef<string>('');
 
+  // All mutable state lives in refs so Speech callbacks never capture stale closures
+  const isPlayingRef = useRef(false);
+  const rateRef      = useRef<SpeechRate>(1);
+  const sentencesRef = useRef<string[]>([]);
+  const idxRef       = useRef(0);   // sentence currently being spoken
+  const textRef      = useRef('');  // original text (used for identity check on resume)
+
+  /**
+   * speakAtRef is re-assigned on every render so the Speech.onDone callback
+   * always calls the latest version (which reads the latest refs).
+   */
+  const speakAtRef = useRef<(idx: number) => void>(() => {});
+  speakAtRef.current = (idx: number) => {
+    if (!isPlayingRef.current || idx >= sentencesRef.current.length) {
+      if (idx >= sentencesRef.current.length) {
+        // Finished naturally
+        isPlayingRef.current = false;
+        setIsPlaying(false);
+        idxRef.current = 0;
+      }
+      return;
+    }
+    idxRef.current = idx;
+    Speech.speak(sentencesRef.current[idx], {
+      rate: rateRef.current,
+      onDone:    () => speakAtRef.current(idx + 1),
+      onStopped: () => { /* paused externally — position saved in idxRef */ },
+      onError:   () => { isPlayingRef.current = false; setIsPlaying(false); },
+    });
+  };
+
+  /** Full stop + reset. Call when the user swipes to a new card. */
   const stop = useCallback(() => {
+    isPlayingRef.current = false;
     Speech.stop();
     setIsPlaying(false);
+    idxRef.current = 0;
+    sentencesRef.current = [];
+    textRef.current = '';
   }, []);
 
-  const speak = useCallback((text: string, speechRate: SpeechRate) => {
-    lastTextRef.current = text;
-    Speech.stop();
-    setIsPlaying(true);
-    Speech.speak(text, {
-      rate: speechRate,
-      onDone: () => setIsPlaying(false),
-      onStopped: () => setIsPlaying(false),
-      onError: () => setIsPlaying(false),
-    });
-  }, []);
-
-  /** Play/pause toggle. On Android pause = stop (Speech.pause not available). */
+  /**
+   * Play / pause toggle.
+   * • Playing  → pause (stop TTS but keep sentence index for resume).
+   * • Paused, same text → resume from saved sentence.
+   * • Paused, new text  → start from sentence 0.
+   */
   const toggle = useCallback((text: string) => {
-    if (isPlaying) {
-      stop();
+    if (isPlayingRef.current) {
+      // Pause — preserve position
+      isPlayingRef.current = false;
+      Speech.stop();
+      setIsPlaying(false);
     } else {
-      speak(text, rate);
+      if (text !== textRef.current) {
+        textRef.current = text;
+        sentencesRef.current = splitSentences(text);
+        idxRef.current = 0;
+      }
+      if (sentencesRef.current.length === 0) return;
+      isPlayingRef.current = true;
+      setIsPlaying(true);
+      speakAtRef.current(idxRef.current);
     }
-  }, [isPlaying, stop, speak, rate]);
+  }, []);
 
-  /** Change playback rate; restarts immediately if currently playing. */
+  /** Stop current speech and restart from sentence 0 with the given text. */
+  const restart = useCallback((text: string) => {
+    isPlayingRef.current = false;
+    Speech.stop();
+    textRef.current = text;
+    sentencesRef.current = splitSentences(text);
+    idxRef.current = 0;
+    setTimeout(() => {
+      isPlayingRef.current = true;
+      setIsPlaying(true);
+      speakAtRef.current(0);
+    }, 60);
+  }, []);
+
+  /**
+   * Change playback rate.
+   * If currently playing, stops the current sentence and resumes it at the
+   * new rate (rather than restarting the whole narration).
+   */
   const changeRate = useCallback((newRate: SpeechRate) => {
+    rateRef.current = newRate;
     setRate(newRate);
-    if (isPlaying && lastTextRef.current) {
-      speak(lastTextRef.current, newRate);
+    if (isPlayingRef.current) {
+      isPlayingRef.current = false;
+      Speech.stop();
+      setTimeout(() => {
+        isPlayingRef.current = true;
+        speakAtRef.current(idxRef.current);
+      }, 60);
     }
-  }, [isPlaying, speak]);
+  }, []);
 
-  return { isPlaying, rate, speak, stop, toggle, changeRate };
+  return { isPlaying, rate, stop, toggle, restart, changeRate };
 }
 
-/** Build the text to narrate for a card (Option A: chapter → title → summary/original). */
+/** Build narration text: just the summary/passage body — no title prefix. */
 export function buildNarration(
-  chapterLabel: string | null,
-  summaryTitle: string | null,
+  _chapterLabel: string | null,
+  _summaryTitle: string | null,
   summaryText: string | null,
   originalText?: string | null,
 ): string {
-  const parts: string[] = [];
-  // Skip generic LLM fallback values
-  if (chapterLabel && chapterLabel !== 'KEY INSIGHT') parts.push(chapterLabel);
-  if (summaryTitle && summaryTitle !== 'Summary') parts.push(summaryTitle);
-  // Use summary_text if available, else fall back to first 600 chars of original text
   const body = summaryText?.trim() || (originalText?.trim() ? originalText.slice(0, 600) : null);
-  if (body) parts.push(body);
-  return parts.join('. ') || 'No summary available for this page yet.';
+  return body || 'No summary available for this page yet.';
 }

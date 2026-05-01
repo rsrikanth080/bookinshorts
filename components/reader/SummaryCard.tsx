@@ -24,6 +24,7 @@ interface SummaryCardProps {
   isCurrentCard: boolean;
   isSpeaking: boolean;
   onToggleSpeech: () => void;
+  onRestartSpeech: () => void;
   onSkipNext: () => void;
   speechRate: SpeechRate;
   onChangeRate: (rate: SpeechRate) => void;
@@ -43,6 +44,7 @@ export function SummaryCard({
   isCurrentCard,
   isSpeaking,
   onToggleSpeech,
+  onRestartSpeech,
   onSkipNext,
   speechRate,
   onChangeRate,
@@ -180,12 +182,9 @@ export function SummaryCard({
         <View style={[styles.playerBar, { backgroundColor: colors.surfaceContainerLowest, borderRadius: Radius.xl }]}>
           {/* Left cluster: restart + play/pause + skip */}
           <View style={styles.playbackCluster}>
-            {/* Restart */}
+            {/* Restart from beginning */}
             <TouchableOpacity
-              onPress={() => {
-                if (isSpeaking) { onToggleSpeech(); setTimeout(onToggleSpeech, 100); }
-                else { onToggleSpeech(); }
-              }}
+              onPress={onRestartSpeech}
               style={[styles.ctrlBtn, { backgroundColor: colors.surfaceContainerHigh }]}
               hitSlop={8}
             >
@@ -218,7 +217,7 @@ export function SummaryCard({
           {/* Spacer */}
           <View style={{ flex: 1 }} />
 
-          {/* Right cluster: speed + retry + open-full */}
+          {/* Right cluster: speed pill + full text button */}
           <View style={styles.actionCluster}>
             {/* Speed pill */}
             <TouchableOpacity
@@ -234,27 +233,14 @@ export function SummaryCard({
               </Text>
             </TouchableOpacity>
 
-            {/* Retry */}
-            <TouchableOpacity
-              onPress={handleRetry}
-              disabled={retrying}
-              style={[styles.iconActionBtn, { opacity: retrying ? 0.5 : 1 }]}
-              hitSlop={8}
-            >
-              {retrying ? (
-                <ActivityIndicator size="small" color={colors.primary} />
-              ) : (
-                <MaterialIcons name="refresh" size={20} color={isMissingContent ? colors.primary : colors.onSurfaceVariant} />
-              )}
-            </TouchableOpacity>
-
-            {/* Open full text */}
+            {/* Full text button */}
             <TouchableOpacity
               onPress={onShowFull}
-              style={styles.iconActionBtn}
-              hitSlop={8}
+              style={[styles.readFullBtn, { backgroundColor: colors.secondaryContainer }]}
+              hitSlop={4}
             >
-              <MaterialIcons name="open-in-new" size={20} color={colors.onSurfaceVariant} />
+              <MaterialIcons name="open-in-new" size={13} color={colors.primary} />
+              <Text style={[styles.readFullText, { color: colors.primary }]}>Full text</Text>
             </TouchableOpacity>
           </View>
         </View>
@@ -404,7 +390,16 @@ const styles = StyleSheet.create({
     fontFamily: 'Inter_600SemiBold',
     fontSize: 12,
   },
-  iconActionBtn: {
-    padding: 8,
+  readFullBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+    paddingHorizontal: 10,
+    paddingVertical: 7,
+    borderRadius: Radius.full,
+  },
+  readFullText: {
+    fontFamily: 'Inter_600SemiBold',
+    fontSize: 12,
   },
 });
