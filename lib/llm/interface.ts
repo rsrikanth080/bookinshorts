@@ -72,18 +72,19 @@ export function parseChunkSummary(raw: string): ChunkSummary {
   try {
     const parsed = JSON.parse(cleaned);
     return {
-      chapter_label: parsed.chapter_label ?? 'Key Insight',
-      summary_title: parsed.summary_title ?? 'Summary',
-      summary_text: parsed.summary_text ?? '',
-      key_quote: parsed.key_quote ?? '',
-      estimated_read_minutes: Number(parsed.estimated_read_minutes) || 4,
+      chapter_label: String(parsed.chapter_label ?? 'Key Insight').slice(0, 40).trim(),
+      summary_title: String(parsed.summary_title ?? 'Summary').slice(0, 60).trim(),
+      summary_text: String(parsed.summary_text ?? '').slice(0, 240).trim(),
+      key_quote: String(parsed.key_quote ?? '').slice(0, 120).trim(),
+      estimated_read_minutes: (() => { const n = Number(parsed.estimated_read_minutes); return Math.max(1, isNaN(n) ? 4 : n); })(),
     };
   } catch {
-    // Fallback: extract what we can
+    // Fallback: extract what we can from the raw string
+    const fallbackText = raw.replace(/```[\s\S]*?```/g, '').trim().slice(0, 240);
     return {
       chapter_label: 'Key Insight',
       summary_title: 'Summary',
-      summary_text: raw.slice(0, 200),
+      summary_text: fallbackText || '',
       key_quote: '',
       estimated_read_minutes: 4,
     };

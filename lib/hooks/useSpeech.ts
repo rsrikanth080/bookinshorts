@@ -1,4 +1,4 @@
-import { useState, useCallback, useRef } from 'react';
+import { useState, useCallback, useRef, useEffect } from 'react';
 import * as Speech from 'expo-speech';
 
 export type SpeechRate = 0.75 | 1 | 1.5 | 2;
@@ -21,7 +21,7 @@ export const SPEECH_RATE_LABELS: Record<SpeechRate, string> = {
  */
 const MAX_CHUNK_WORDS = 40;
 
-function splitSentences(text: string): string[] {
+export function splitSentences(text: string): string[] {
   // Normalise: sentence endings and newlines all become \n separators
   const raw = text
     .replace(/([.!?]+)\s+/g, '$1\n')
@@ -48,6 +48,8 @@ function splitSentences(text: string): string[] {
 export function useSpeech() {
   const [isPlaying, setIsPlaying] = useState(false);
   const [rate, setRate] = useState<SpeechRate>(1);
+
+  const mountedRef = useRef(true);
 
   // All mutable state lives in refs so Speech callbacks never capture stale closures
   const isPlayingRef = useRef(false);
@@ -90,6 +92,8 @@ export function useSpeech() {
     textRef.current = '';
   }, []);
 
+  useEffect(() => () => { mountedRef.current = false; stop(); }, []);
+
   /**
    * Play / pause toggle.
    * • Playing  → pause (stop TTS but keep sentence index for resume).
@@ -123,6 +127,7 @@ export function useSpeech() {
     sentencesRef.current = splitSentences(text);
     idxRef.current = 0;
     setTimeout(() => {
+      if (!mountedRef.current) return;
       isPlayingRef.current = true;
       setIsPlaying(true);
       speakAtRef.current(0);
@@ -141,6 +146,7 @@ export function useSpeech() {
       isPlayingRef.current = false;
       Speech.stop();
       setTimeout(() => {
+        if (!mountedRef.current) return;
         isPlayingRef.current = true;
         speakAtRef.current(idxRef.current);
       }, 60);

@@ -30,6 +30,7 @@ function isHeading(line: string): boolean {
 }
 
 export function chunkText(fullText: string): RawChunk[] {
+  if (!fullText?.trim()) return [];
   // Split into paragraphs
   const paragraphs = fullText
     .split(/\n{2,}/)
@@ -84,8 +85,9 @@ export function chunkText(fullText: string): RawChunk[] {
 }
 
 export function detectScannedPdf(extractedText: string, pageCount: number): boolean {
+  if (pageCount <= 0) return false; // can't determine without page count
   const words = countWords(extractedText);
-  const wordsPerPage = pageCount > 0 ? words / pageCount : 0;
+  const wordsPerPage = words / pageCount;
   // Scanned PDFs typically yield < 5 words per page
   return wordsPerPage < 5;
 }

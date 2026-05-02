@@ -35,7 +35,7 @@ export function BottomNav({ colors = Colors }: BottomNavProps) {
         return (
           <TouchableOpacity
             key={tab.label}
-            onPress={() => router.push(tab.route as any)}
+            onPress={() => router.push(tab.route as Parameters<typeof router.push>[0])}
             style={[styles.tab, isActive && { backgroundColor: colors.secondaryContainer }]}
             activeOpacity={0.7}
           >

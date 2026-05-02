@@ -112,36 +112,35 @@ export default function ReaderScreen() {
   // Stop narration whenever the user swipes to a different card
   useEffect(() => { stopSpeech(); }, [currentIndex]);
 
-  const handleToggleSpeech = (chunk: Chunk) => {
+  const handleToggleSpeech = useCallback((chunk: Chunk) => {
     toggleSpeech(buildNarration(chunk.chapter_label, chunk.summary_title, chunk.summary_text, chunk.original_text));
-  };
+  }, [toggleSpeech]);
 
-  const handleRestartSpeech = (chunk: Chunk) => {
+  const handleRestartSpeech = useCallback((chunk: Chunk) => {
     restartSpeech(buildNarration(chunk.chapter_label, chunk.summary_title, chunk.summary_text, chunk.original_text));
-  };
+  }, [restartSpeech]);
 
-  const handleSkipNext = () => {
+  const handleSkipNext = useCallback(() => {
     stopSpeech();
     const nextIndex = currentIndex + 1;
     if (nextIndex < chunks.length) {
       flatListRef.current?.scrollToIndex({ index: nextIndex, animated: true });
     }
-  };
+  }, [stopSpeech, currentIndex, chunks.length]);
 
-  const handleBookmark = async (chunkId: string) => {
+  const handleBookmark = useCallback(async (chunkId: string) => {
     const newVal = await toggleBookmark(chunkId);
     setBookmarkedIds((prev) => {
       const next = new Set(prev);
       newVal ? next.add(chunkId) : next.delete(chunkId);
       return next;
     });
-  };
+  }, []);
 
-  const handleRetry = async (chunkId: string) => {
+  const handleRetry = useCallback(async (chunkId: string) => {
     await retryChunk(chunkId);
-    // Reload chunks so the updated summary is shown
     load();
-  };
+  }, [load]);
 
   if (loading) {
     return (

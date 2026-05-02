@@ -60,6 +60,8 @@ export const Colors = {
   outlineVariant: '#bfc8cd',
 } as const;
 
+export type ThemeColors = typeof Colors;
+
 export const DarkColors = {
   primary: '#87d0f2',
   primaryContainer: '#004d64',

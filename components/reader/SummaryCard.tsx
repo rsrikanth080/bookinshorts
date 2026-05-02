@@ -3,7 +3,7 @@ import {
   View, Text, Image, TouchableOpacity, StyleSheet, Dimensions, ActivityIndicator,
 } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
-import { Colors, Radius, Spacing } from '../../constants/theme';
+import { Colors, Radius, Spacing, type ThemeColors } from '../../constants/theme';
 import { ReadingProgress } from './ReadingProgress';
 import type { Chunk } from '../../lib/db/chunks';
 import type { Book } from '../../lib/db/books';
@@ -28,7 +28,7 @@ interface SummaryCardProps {
   onSkipNext: () => void;
   speechRate: SpeechRate;
   onChangeRate: (rate: SpeechRate) => void;
-  colors?: typeof Colors;
+  colors?: ThemeColors;
   headerHeight: number;
   navHeight: number;
 }
@@ -146,8 +146,8 @@ export function SummaryCard({
           )}
 
           {retryError && (
-            <View style={[styles.errorBubble, { backgroundColor: (colors as any).errorContainer ?? '#ffdad6', borderRadius: Radius.md }]}>
-              <Text style={[styles.errorText, { color: (colors as any).onErrorContainer ?? '#410002' }]} numberOfLines={3}>
+            <View style={[styles.errorBubble, { backgroundColor: colors.errorContainer, borderRadius: Radius.md }]}>
+              <Text style={[styles.errorText, { color: colors.onErrorContainer }]} numberOfLines={3}>
                 {retryError}
               </Text>
             </View>
