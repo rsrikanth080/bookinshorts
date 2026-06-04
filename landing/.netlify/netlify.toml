@@ -1,0 +1,27 @@
+plugins = []
+headers = []
+redirects = []
+
+[functions]
+
+[functions."*"]
+
+[build]
+publish = "/Users/rsree/Documents/BooksInShort/landing"
+publishOrigin = "config"
+commandOrigin = "ui"
+base = "/Users/rsree/Documents/BooksInShort/landing"
+
+[build.environment]
+
+[build.processing]
+
+[build.processing.css]
+
+[build.processing.html]
+
+[build.processing.images]
+
+[build.processing.js]
+
+[build.services]
